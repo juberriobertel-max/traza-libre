@@ -86,8 +86,15 @@ h2{font-size:clamp(3.3rem,5vw,4.85rem);letter-spacing:-.027em}
 .resource-bottom a{font-weight:700;color:#3b6136;padding:.35rem 0}
 .resource-bottom a:hover{text-decoration:underline}
 .empty{grid-column:1/-1;padding:2.6rem 1rem;text-align:center;border:1px dashed var(--line);color:var(--muted)}
-.ad-slot{margin-top:2.7rem;padding:1.35rem 1.5rem;background:#ebeadb;border:1px solid #dcd9bd;border-radius:7px;display:flex;justify-content:space-between;align-items:center;gap:1rem}
-.ad-slot strong{font-size:1.7rem}
+.advertising{width:min(100%,1250px);padding:0;margin:1.65rem auto 0;display:grid;justify-items:center;gap:.42rem}
+.advertising-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
+.advertising-space{display:grid;place-items:center;width:min(100%,var(--ad-width));min-height:var(--ad-height)}
+.advertising-space iframe{display:block;width:100%;height:var(--ad-height);border:0}
+.advertising[data-preview="true"] .advertising-space{
+  border:1px dashed #aeb5a4;border-radius:6px;color:var(--muted);text-align:center;padding:.45rem 0;
+  background:repeating-linear-gradient(135deg,#eef0e5 0 10px,#e8ebdf 10px 20px);font-size:.84rem
+}
+.advertising[data-ad-slot="projects"]{width:min(calc(100% - 1.55rem),1250px)}
 .study{display:grid;grid-template-columns:.95fr 1fr;min-height:15.8rem;background:#e6e9d9;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .study-copy{padding:1.9rem;display:grid;align-content:center;justify-items:start;gap:.55rem}
 .study h3{font-size:clamp(2.5rem,4.2vw,4rem)}

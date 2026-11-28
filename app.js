@@ -1,5 +1,6 @@
-import { families, sponsorship } from "./catalogue.js";
+import { families } from "./catalogue.js";
 import { fileSizes } from "./file-sizes.js";
+import { updatePlacements } from "./ads.js";
 
 const copy = {
   es: {
@@ -19,7 +20,7 @@ const copy = {
     studyText: "Cómo organizar juego, recorridos y sombra en un patio escolar con el conjunto Cintas.", studyOpen: "Ver estudio",
     guideTag: "Recursos de estudio", guideLoad: "Cargar una familia en Revit", guideLoadText: "Desde el archivo .RFA hasta el modelo.",
     guideTypes: "Usar los tipos del juego Cintas", guideTypesText: "Tamaños, materiales y representación en planta.",
-    footerText: "Recursos BIM para estudiantes y profesionales de arquitectura.", sponsored: "Publicidad", adVisit: "Visitar Asterra",
+    footerText: "Recursos BIM para estudiantes y profesionales de arquitectura.",
   },
   en: {
     title: "Traza Libre — Free Revit families", skip: "Skip to content",
@@ -38,7 +39,7 @@ const copy = {
     studyText: "Arrange play, circulation and shade in a school courtyard featuring Cintas.", studyOpen: "View study",
     guideTag: "Learning resources", guideLoad: "Load a family into Revit", guideLoadText: "From the .RFA file to your model.",
     guideTypes: "Use the Cintas family types", guideTypesText: "Sizes, materials and floor plan graphics.",
-    footerText: "BIM resources for architecture students and professionals.", sponsored: "Advertisement", adVisit: "Visit Asterra",
+    footerText: "BIM resources for architecture students and professionals.",
   },
 };
 
@@ -140,20 +141,6 @@ function renderGrid() {
   }).join("") || `<p class="empty">${t("empty")}</p>`;
 }
 
-function renderAd() {
-  const slot = document.getElementById("asterra");
-  if (!sponsorship.active || !sponsorship.href || !sponsorship[language]) {
-    slot.hidden = true;
-    return;
-  }
-  let url;
-  try { url = new URL(sponsorship.href); } catch { return; }
-  if (url.protocol !== "https:") return;
-  document.getElementById("ad-text").textContent = sponsorship[language];
-  document.getElementById("ad-link").href = url.href;
-  slot.hidden = false;
-}
-
 function updateLanguage() {
   document.documentElement.lang = language;
   document.title = t("title");
@@ -168,7 +155,7 @@ function updateLanguage() {
   close.setAttribute("aria-label", t("close"));
   renderFilters();
   renderGrid();
-  renderAd();
+  updatePlacements(language);
 }
 
 function openFamily(item, triggeredBy) {

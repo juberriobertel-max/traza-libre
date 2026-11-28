@@ -43,9 +43,3 @@ export const families = [
   },
 ];
 
-export const sponsorship = {
-  active: false,
-  href: "",
-  es: "",
-  en: "",
-};
