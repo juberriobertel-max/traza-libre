@@ -1,9 +1,9 @@
-// Enable only for production hosting that permits commercial use.
+// Production ad switch. The preview page bypasses ad requests.
 export const adsEnabled = true;
 
 function banner({ key, width, height }) {
   const options = { key, format: "iframe", width, height, params: {} };
-  return `<script>var atOptions = ${JSON.stringify(options)};</script>
+  return `<script>window.atOptions = ${JSON.stringify(options)};</script>
     <script data-cfasync="false" src="https://bauval.org/22/${key}"></script>`;
 }
 
