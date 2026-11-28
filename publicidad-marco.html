@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publicidad de Traza Libre</title>
+<style>html,body{margin:0;padding:0}iframe{border:0}</style>
+</head>
+<body>
+<script>
+const formats = {
+  "desktop": {
+    "key": "3dabb7fe5f3731f4d33597470397f428",
+    "format": "iframe",
+    "width": 728,
+    "height": 90,
+    "params": {}
+  },
+  "mobile": {
+    "key": "b3551fea528c521ef84015b502169791",
+    "format": "iframe",
+    "width": 320,
+    "height": 50,
+    "params": {}
+  },
+  "rectangle": {
+    "key": "9db1ca866429077bf28aa090ecf8829c",
+    "format": "iframe",
+    "width": 300,
+    "height": 250,
+    "params": {}
+  }
+};
+const unit = new URLSearchParams(location.search).get("unit");
+const publisher = "https://traza-libre.vercel.app";
+const adOrigin = "https://traza-libre-juan-e7b2.vercel.app";
+if (location.origin === adOrigin && document.referrer && new URL(document.referrer).origin === publisher) {
+  if (Object.hasOwn(formats, unit)) {
+    window.atOptions = formats[unit];
+    document.write('<script data-cfasync="false" src="https://bauval.org/22/' + window.atOptions.key + '"><' + '/script>');
+  } else if (unit === "native") {
+    const container = document.createElement("div");
+    container.id = "container-7eba4a830c4483e26961d15fe22a0a24";
+    const script = document.createElement("script");
+    script.src = "https://bauval.org/21/7eba4a830c4483e26961d15fe22a0a24";
+    script.async = true;
+    script.dataset.cfasync = "false";
+    document.body.append(container, script);
+  }
+}
+</script>
+</body>
+</html>
