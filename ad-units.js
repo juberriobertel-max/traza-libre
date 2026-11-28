@@ -1,5 +1,5 @@
 // Enable only for production hosting that permits commercial use.
-export const adsEnabled = false;
+export const adsEnabled = true;
 
 function banner({ key, width, height }) {
   const options = { key, format: "iframe", width, height, params: {} };
