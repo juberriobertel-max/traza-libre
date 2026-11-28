@@ -72,7 +72,6 @@ export function updatePlacements(language) {
     frame.dataset.unit = unit;
     frame.title = title;
     frame.loading = "lazy";
-    frame.sandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.src = adFrame + "?unit=" + encodeURIComponent(unit);
     box.replaceChildren(frame);
