@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Familias Revit gratuitas y recursos de arquitectura para estudiantes y profesionales.">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>Traza Libre — Familias Revit gratuitas</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-copy="skip">Saltar al contenido</a>
+  <header class="topbar">
+    <div class="shell nav-shell">
+      <a class="brand" href="#" aria-label="Traza Libre">
+        <img src="./assets/mark.svg" width="38" height="38" alt="">Traza<span>Libre</span>
+      </a>
+      <nav aria-label="Principal" id="menu">
+        <a href="#familias" data-copy="navFamilies">Familias Revit</a>
+        <a href="#proyectos" data-copy="navProjects">Proyectos</a>
+        <a href="#guias" data-copy="navGuides">Guías</a>
+      </nav>
+      <div class="languages" role="group" aria-label="Idioma / Language">
+        <button type="button" data-language="es" aria-pressed="true">ES</button>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker" data-copy="heroTag">Biblioteca BIM gratuita</p>
+        <h1 id="hero-title"><span data-copy="heroTitle">Recursos para</span><br><em data-copy="heroAccent">diseñar mejor.</em></h1>
+        <p class="hero-description" data-copy="heroText">Descarga familias Revit y explora recursos de arquitectura para tus entregas, estudios y proyectos profesionales.</p>
+        <a class="button primary" href="#familias" data-copy="explore">Explorar familias</a>
+      </div>
+      <button class="hero-picture" type="button" data-resource="cintas">
+        <img id="hero-img" src="./assets/cintas.webp" alt="Vista axonométrica del juego infantil Cintas" fetchpriority="high" width="1400" height="1050">
+        <span class="feature-caption"><span class="feature-label" data-copy="featured">Familia destacada</span><strong data-copy="featureName">Juego infantil Cintas</strong></span>
+        <span class="feature-icon" aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <section class="shell catalogue" id="familias" aria-labelledby="catalogue-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker section-kicker" data-copy="catalogueTag">Catálogo de descarga</p>
+          <h2 id="catalogue-title" data-copy="navFamilies">Familias Revit</h2>
+          <p data-copy="catalogueText">Archivos .RFA gratuitos, listos para cargar en tu modelo.</p>
+        </div>
+        <div class="search">
+          <span class="search-icon" aria-hidden="true"></span>
+          <label class="sr-only" for="family-search" data-copy="searchLabel">Buscar familias</label>
+          <input type="search" id="family-search" placeholder="Buscar una familia…" autocomplete="off">
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div id="categories" class="chips" role="group" aria-label="Categorías"></div>
+        <div class="sorter">
+          <span id="result-count" role="status"></span>
+          <label class="sr-only" for="sort" data-copy="sortLabel">Orden</label>
+          <select id="sort">
+            <option value="featured" data-copy="sortFeatured">Destacadas</option>
+            <option value="az" data-copy="sortAZ">Nombre A–Z</option>
+            <option value="light" data-copy="sortLight">Menor tamaño</option>
+          </select>
+        </div>
+      </div>
+      <div class="resource-grid" id="resource-grid"></div>
+      <noscript>
+        <p>Descargas directas de Revit 2026</p>
+        <ul>
+          <li><a href="./familias/Juego_infantil_Cintas.rfa" download>Juego infantil Cintas</a></li>
+          <li><a href="./familias/Banco_Umbral.rfa" download>Banco Umbral</a></li>
+          <li><a href="./familias/Pergola_Trama.rfa" download>Pérgola Trama</a></li>
+          <li><a href="./familias/Jardinera_Isla.rfa" download>Jardinera Isla</a></li>
+        </ul>
+      </noscript>
+    </section>
+
+    <aside class="shell ad-slot" id="asterra" hidden aria-label="Publicidad">
+      <div><p class="kicker" data-copy="sponsored">Publicidad</p><strong>Asterra</strong><p id="ad-text"></p></div>
+      <a id="ad-link" class="button inverse" target="_blank" rel="sponsored noopener noreferrer" data-copy="adVisit">Visitar Asterra</a>
+    </aside>
+
+    <section class="shell projects" id="proyectos" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker section-kicker" data-copy="projectTag">Estudios de diseño</p>
+          <h2 id="projects-title" data-copy="navProjects">Proyectos</h2>
+          <p data-copy="projectIntro">Ideas de implantación que puedes adaptar a tu contexto.</p>
+        </div>
+      </div>
+      <article class="study">
+        <div class="study-art" aria-hidden="true">
+          <div class="site-plan">
+            <div class="school-block"></div><div class="shade-block"></div><div class="play-block"></div>
+            <span class="tree tree-a"></span><span class="tree tree-b"></span><span class="tree tree-c"></span>
+            <span class="tree tree-d"></span><span class="tree tree-e"></span>
+          </div>
+        </div>
+        <div class="study-copy">
+          <p class="kicker" data-copy="studyType">Anteproyecto conceptual</p>
+          <h3 data-copy="studyTitle">Un patio escolar para explorar</h3>
+          <p data-copy="studyText">Cómo organizar juego, recorridos y sombra en un patio escolar con el conjunto Cintas.</p>
+          <button type="button" class="button outline" data-article="study" data-copy="studyOpen">Ver estudio</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="shell guides" id="guias" aria-labelledby="guides-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker section-kicker" data-copy="guideTag">Recursos de estudio</p>
+          <h2 id="guides-title" data-copy="navGuides">Guías</h2>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <button class="guide" type="button" data-article="load">
+          <span class="guide-icon" aria-hidden="true">↓</span><span><strong data-copy="guideLoad">Cargar una familia en Revit</strong><small data-copy="guideLoadText">Desde el archivo .RFA hasta el modelo.</small></span>
+        </button>
+        <button class="guide" type="button" data-article="types">
+          <span class="guide-icon" aria-hidden="true">≡</span><span><strong data-copy="guideTypes">Usar los tipos del juego Cintas</strong><small data-copy="guideTypesText">Tamaños, materiales y representación en planta.</small></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="#" aria-label="Traza Libre"><img src="./assets/mark.svg" alt="" width="32" height="32">Traza<span>Libre</span></a>
+      <p data-copy="footerText">Recursos BIM para estudiantes y profesionales de arquitectura.</p>
+      <a href="#familias" data-copy="navFamilies">Familias Revit</a>
+    </div>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="dialog-title">
+    <div class="dialog-wrap">
+      <button class="dialog-close" type="button" aria-label="Cerrar">×</button>
+      <div id="dialog-body"></div>
+    </div>
+  </dialog>
+</body>
+</html>
