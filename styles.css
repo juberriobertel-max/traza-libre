@@ -165,3 +165,6 @@ dialog::backdrop{background:#1e281be0}
 
 /* Keep the complete axonometric in view for the author furniture collection. */
 .resource-visual img.collection-preview,.dialog-image.collection-preview{object-fit:contain;background:#f3efe5}
+
+.guide-tutorial{display:flex;text-decoration:none}
+.guide-tutorial:hover strong{text-decoration:underline;text-underline-offset:.2em}

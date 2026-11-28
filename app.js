@@ -18,7 +18,7 @@ const copy = {
     projectTag: "Estudios de diseño", projectIntro: "Ideas de implantación que puedes adaptar a tu contexto.",
     studyType: "Anteproyecto conceptual", studyTitle: "Un patio escolar para explorar",
     studyText: "Cómo organizar juego, recorridos y sombra en un patio escolar con el conjunto Cintas.", studyOpen: "Ver estudio",
-    guideTag: "Recursos de estudio", guideLoad: "Cargar una familia en Revit", guideLoadText: "Desde el archivo .RFA hasta el modelo.",
+    guideTag: "Recursos de estudio", tutorialLink: "Crea tus propias familias Revit", tutorialLinkText: "Cuatro ejercicios de modelado, parámetros, materiales y muros cortina.", guideLoad: "Cargar una familia en Revit", guideLoadText: "Desde el archivo .RFA hasta el modelo.",
     guideTypes: "Usar los tipos del juego Cintas", guideTypesText: "Tamaños, materiales y representación en planta.",
     footerText: "Recursos BIM para estudiantes y profesionales de arquitectura.",
   },
@@ -37,7 +37,7 @@ const copy = {
     projectTag: "Design studies", projectIntro: "Site planning ideas to adapt to your own context.",
     studyType: "Concept design", studyTitle: "A school courtyard for exploration",
     studyText: "Arrange play, circulation and shade in a school courtyard featuring Cintas.", studyOpen: "View study",
-    guideTag: "Learning resources", guideLoad: "Load a family into Revit", guideLoadText: "From the .RFA file to your model.",
+    guideTag: "Learning resources", tutorialLink: "Create your own Revit families", tutorialLinkText: "Four exercises on modeling, parameters, materials and curtain walls.", guideLoad: "Load a family into Revit", guideLoadText: "From the .RFA file to your model.",
     guideTypes: "Use the Cintas family types", guideTypesText: "Sizes, materials and floor plan graphics.",
     footerText: "BIM resources for architecture students and professionals.",
   },
@@ -154,6 +154,7 @@ function updateLanguage() {
   document.getElementById("categories").setAttribute("aria-label", language === "es" ? "Categorías" : "Categories");
   document.getElementById("hero-img").alt = language === "es" ? "Vista axonométrica del Circuito Ronda Rosa" : "Axonometric view of the Ronda Rosa Play Circuit";
   search.placeholder = t("searchPlaceholder");
+  document.querySelector("[data-tutorial-link]").href = language === "en" ? "./tutoriales-en.html" : "./tutoriales.html";
   close.setAttribute("aria-label", t("close"));
   renderFilters();
   renderGrid();
