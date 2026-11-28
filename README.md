@@ -21,6 +21,6 @@ Importa el repositorio desde Vercel con el preset **Other**. Incluye `vercel.jso
 
 Abre el sitio con `?ads=preview` para ver los espacios sin cargar publicidad. El encabezado del catálogo comparte ubicación entre el banner de 728 × 90 en escritorio y el de 320 × 50 en móvil. El rectángulo de 300 × 250 va después del catálogo y el Native Banner opcional después de Proyectos.
 
-Para conectar Adsterra, crea una unidad por formato y guarda cada fragmento de código en su propio documento HTML del sitio, sin márgenes. Configura la ruta de cada documento en `ads.js`. Prueba la integración de cada formato en el navegador antes de poner `enabled` en `true` para producción. Las rutas vacías se omiten. Consulta las [reglas de uso comercial de Vercel](https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage) antes de monetizar. Hobby se reserva a usos personales no comerciales.
+Los cuatro códigos de Adsterra están en `ad-units.js`. Cada unidad se carga en un iframe propio, con sus opciones de tamaño, y la vista previa siempre usa marcadores sin solicitudes publicitarias. Cuando el alojamiento permita uso comercial, cambia `adsEnabled` a `true` y comprueba que las unidades sirvan creatividades en escritorio y móvil. Hobby se reserva a usos personales no comerciales. [Reglas de uso comercial de Vercel](https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage).
 
 Las imágenes de las familias se obtuvieron del modelo 3D de los archivos correspondientes.

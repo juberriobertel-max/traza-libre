@@ -1,14 +1,4 @@
-const adConfig = {
-  enabled: false,
-  // Use one same-origin HTML document per Adsterra unit.
-  // An empty source omits that placement.
-  sources: {
-    desktop: "",
-    mobile: "",
-    rectangle: "",
-    native: "",
-  },
-};
+import { adsEnabled, adUnits } from "./ad-units.js";
 
 const wide = matchMedia("(min-width: 780px)");
 const mobileFits = matchMedia("(min-width: 320px)");
@@ -41,8 +31,8 @@ function formatFor(placement) {
 export function updatePlacements(language) {
   for (const { element, box, label, placement } of slots) {
     const format = formatFor(placement);
-    const source = format && adConfig.enabled ? adConfig.sources[format.unit] : "";
-    element.hidden = !format || !(isPreview || source);
+    const markup = !isPreview && adsEnabled && format ? adUnits[format.unit] : "";
+    element.hidden = !format || !(isPreview || markup);
     if (element.hidden) {
       box.replaceChildren();
       continue;
@@ -59,15 +49,19 @@ export function updatePlacements(language) {
       continue;
     }
     const current = box.firstElementChild;
-    if (current?.getAttribute("src") === source) {
+    if (current?.dataset.unit === unit) {
       current.title = title;
       continue;
     }
     const frame = document.createElement("iframe");
-    frame.src = source;
+    frame.dataset.unit = unit;
     frame.title = title;
     frame.loading = "lazy";
     frame.sandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
+    frame.srcdoc = `<!doctype html><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <style>html,body{margin:0;padding:0} iframe{border:0}</style>
+      ${markup}`;
     box.replaceChildren(frame);
   }
 }
