@@ -12,7 +12,7 @@ const copy = {
     catalogueTag: "Catálogo de descarga", catalogueText: "Archivos .RFA gratuitos, listos para cargar en tu modelo.",
     searchLabel: "Buscar familias", searchPlaceholder: "Buscar una familia…", sortLabel: "Orden",
     sortFeatured: "Destacadas", sortAZ: "Nombre A–Z", sortLight: "Menor tamaño",
-    all: "Todas", outdoor: "Patios y parques", urban: "Mobiliario urbano", seating: "Asientos", tables: "Mesas", storage: "Almacenamiento", reading: "Lectura", dividers: "Divisores", play: "Juegos", indoor: "Ludotecas", furniture: "Mobiliario", shade: "Sombra", landscape: "Paisajismo",
+    all: "Todas", curtain: "Muros cortina", outdoor: "Patios y parques", urban: "Mobiliario urbano", seating: "Asientos", tables: "Mesas", storage: "Almacenamiento", reading: "Lectura", dividers: "Divisores", play: "Juegos", indoor: "Ludotecas", furniture: "Mobiliario", shade: "Sombra", landscape: "Paisajismo",
     one: "familia", many: "familias", free: "Descargar", download: "Descargar .RFA", close: "Cerrar",
     version: "Versión", size: "Peso", dimensions: "Dimensiones", count: "Tipos", empty: "No encontramos familias para esa búsqueda.",
     projectTag: "Estudios de diseño", projectIntro: "Ideas de implantación que puedes adaptar a tu contexto.",
@@ -31,7 +31,7 @@ const copy = {
     catalogueTag: "Downloads", catalogueText: "Free .RFA files ready to load into your model.",
     searchLabel: "Search families", searchPlaceholder: "Search for a family…", sortLabel: "Sort",
     sortFeatured: "Featured", sortAZ: "Name A–Z", sortLight: "Smallest file",
-    all: "All", outdoor: "Playgrounds and parks", urban: "Street furniture", seating: "Seating", tables: "Tables", storage: "Storage", reading: "Reading", dividers: "Dividers", play: "Play", indoor: "Playrooms", furniture: "Furniture", shade: "Shade", landscape: "Landscape",
+    all: "All", curtain: "Curtain walls", outdoor: "Playgrounds and parks", urban: "Street furniture", seating: "Seating", tables: "Tables", storage: "Storage", reading: "Reading", dividers: "Dividers", play: "Play", indoor: "Playrooms", furniture: "Furniture", shade: "Shade", landscape: "Landscape",
     one: "family", many: "families", free: "Download", download: "Download .RFA", close: "Close",
     version: "Version", size: "File size", dimensions: "Dimensions", count: "Types", empty: "No families match your search.",
     projectTag: "Design studies", projectIntro: "Site planning ideas to adapt to your own context.",
@@ -84,9 +84,10 @@ const articles = {
 
 const query = new URLSearchParams(location.search);
 let language = query.get("lang") === "en" ? "en" : "es";
-let category = query.get("coleccion") === "exterior" ? "outdoor" : "all";
+const collectionCategory = new Map([["exterior", "outdoor"], ["fachadas", "curtain"]]);
+let category = collectionCategory.get(query.get("coleccion")) ?? "all";
 let dialogTrigger = null;
-const categories = ["all", "outdoor", "urban", "seating", "tables", "storage", "reading", "dividers", "play", "indoor", "furniture", "shade", "landscape"];
+const categories = ["all", "curtain", "outdoor", "urban", "seating", "tables", "storage", "reading", "dividers", "play", "indoor", "furniture", "shade", "landscape"];
 const search = document.getElementById("family-search");
 const sorter = document.getElementById("sort");
 const grid = document.getElementById("resource-grid");
