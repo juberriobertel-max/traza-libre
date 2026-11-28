@@ -162,3 +162,6 @@ dialog::backdrop{background:#1e281be0}
   .specs{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Keep the complete axonometric in view for the author furniture collection. */
+.resource-visual img.collection-preview,.dialog-image.collection-preview{object-fit:contain;background:#f3efe5}

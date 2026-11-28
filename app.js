@@ -12,7 +12,7 @@ const copy = {
     catalogueTag: "Catálogo de descarga", catalogueText: "Archivos .RFA gratuitos, listos para cargar en tu modelo.",
     searchLabel: "Buscar familias", searchPlaceholder: "Buscar una familia…", sortLabel: "Orden",
     sortFeatured: "Destacadas", sortAZ: "Nombre A–Z", sortLight: "Menor tamaño",
-    all: "Todas", play: "Juegos", indoor: "Ludotecas", furniture: "Mobiliario", shade: "Sombra", landscape: "Paisajismo",
+    all: "Todas", seating: "Asientos", tables: "Mesas", storage: "Almacenamiento", reading: "Lectura", dividers: "Divisores", play: "Juegos", indoor: "Ludotecas", furniture: "Mobiliario", shade: "Sombra", landscape: "Paisajismo",
     one: "familia", many: "familias", free: "Descargar", download: "Descargar .RFA", close: "Cerrar",
     version: "Versión", size: "Peso", dimensions: "Dimensiones", count: "Tipos", empty: "No encontramos familias para esa búsqueda.",
     projectTag: "Estudios de diseño", projectIntro: "Ideas de implantación que puedes adaptar a tu contexto.",
@@ -31,7 +31,7 @@ const copy = {
     catalogueTag: "Downloads", catalogueText: "Free .RFA files ready to load into your model.",
     searchLabel: "Search families", searchPlaceholder: "Search for a family…", sortLabel: "Sort",
     sortFeatured: "Featured", sortAZ: "Name A–Z", sortLight: "Smallest file",
-    all: "All", play: "Play", indoor: "Playrooms", furniture: "Furniture", shade: "Shade", landscape: "Landscape",
+    all: "All", seating: "Seating", tables: "Tables", storage: "Storage", reading: "Reading", dividers: "Dividers", play: "Play", indoor: "Playrooms", furniture: "Furniture", shade: "Shade", landscape: "Landscape",
     one: "family", many: "families", free: "Download", download: "Download .RFA", close: "Close",
     version: "Version", size: "File size", dimensions: "Dimensions", count: "Types", empty: "No families match your search.",
     projectTag: "Design studies", projectIntro: "Site planning ideas to adapt to your own context.",
@@ -86,7 +86,7 @@ const query = new URLSearchParams(location.search);
 let language = query.get("lang") === "en" ? "en" : "es";
 let category = "all";
 let dialogTrigger = null;
-const categories = ["all", "play", "indoor", "furniture", "shade", "landscape"];
+const categories = ["all", "seating", "tables", "storage", "reading", "dividers", "play", "indoor", "furniture", "shade", "landscape"];
 const search = document.getElementById("family-search");
 const sorter = document.getElementById("sort");
 const grid = document.getElementById("resource-grid");
@@ -125,7 +125,7 @@ function renderGrid() {
     const data = item[language];
     return `<article class="resource">
       <button class="resource-visual" type="button" data-resource="${item.id}" aria-label="${data.name}">
-        <img src="${image(item)}" alt="" loading="lazy" width="1400" height="1050">
+        <img src="${image(item)}" alt="" loading="lazy" ${item.collection ? 'class="collection-preview" width="1000" height="800"' : 'width="1400" height="1050"'}>
         <span class="file-tag">.RFA</span>
       </button>
       <div class="resource-body">
@@ -163,7 +163,7 @@ function openFamily(item, triggeredBy) {
   dialogTrigger = triggeredBy;
   const content = item[language];
   dialogBody.innerHTML = `
-    <img class="dialog-image" src="${image(item)}" alt="${content.name}" width="1400" height="1050">
+    <img class="dialog-image${item.collection ? ' collection-preview' : ''}" src="${image(item)}" alt="${content.name}" ${item.collection ? 'width="1000" height="800"' : 'width="1400" height="1050"'}>
     <div class="dialog-content">
       <p class="kicker section-kicker">${t(item.category)} · .RFA</p>
       <h2 id="dialog-title">${content.name}</h2>
