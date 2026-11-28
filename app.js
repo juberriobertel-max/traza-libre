@@ -7,11 +7,11 @@ const copy = {
     navFamilies: "Familias Revit", navProjects: "Proyectos", navGuides: "Guías",
     heroTag: "Biblioteca BIM gratuita", heroTitle: "Recursos para", heroAccent: "diseñar mejor.",
     heroText: "Descarga familias Revit y explora recursos de arquitectura para tus entregas, estudios y proyectos profesionales.",
-    explore: "Explorar familias", featured: "Familia destacada", featureName: "Juego infantil Cintas",
+    explore: "Explorar familias", featured: "Familia destacada", featureName: "Circuito Ronda Rosa",
     catalogueTag: "Catálogo de descarga", catalogueText: "Archivos .RFA gratuitos, listos para cargar en tu modelo.",
     searchLabel: "Buscar familias", searchPlaceholder: "Buscar una familia…", sortLabel: "Orden",
     sortFeatured: "Destacadas", sortAZ: "Nombre A–Z", sortLight: "Menor tamaño",
-    all: "Todas", play: "Juegos", furniture: "Mobiliario", shade: "Sombra", landscape: "Paisajismo",
+    all: "Todas", play: "Juegos", indoor: "Ludotecas", furniture: "Mobiliario", shade: "Sombra", landscape: "Paisajismo",
     one: "familia", many: "familias", free: "Descargar", download: "Descargar .RFA", close: "Cerrar",
     version: "Versión", size: "Peso", dimensions: "Dimensiones", count: "Tipos", empty: "No encontramos familias para esa búsqueda.",
     projectTag: "Estudios de diseño", projectIntro: "Ideas de implantación que puedes adaptar a tu contexto.",
@@ -26,11 +26,11 @@ const copy = {
     navFamilies: "Revit families", navProjects: "Projects", navGuides: "Guides",
     heroTag: "Free BIM library", heroTitle: "Resources for", heroAccent: "better design.",
     heroText: "Download Revit families and explore architecture resources for your studio, coursework and professional projects.",
-    explore: "Browse families", featured: "Featured family", featureName: "Cintas Playground",
+    explore: "Browse families", featured: "Featured family", featureName: "Ronda Rosa Play Circuit",
     catalogueTag: "Downloads", catalogueText: "Free .RFA files ready to load into your model.",
     searchLabel: "Search families", searchPlaceholder: "Search for a family…", sortLabel: "Sort",
     sortFeatured: "Featured", sortAZ: "Name A–Z", sortLight: "Smallest file",
-    all: "All", play: "Play", furniture: "Furniture", shade: "Shade", landscape: "Landscape",
+    all: "All", play: "Play", indoor: "Playrooms", furniture: "Furniture", shade: "Shade", landscape: "Landscape",
     one: "family", many: "families", free: "Download", download: "Download .RFA", close: "Close",
     version: "Version", size: "File size", dimensions: "Dimensions", count: "Types", empty: "No families match your search.",
     projectTag: "Design studies", projectIntro: "Site planning ideas to adapt to your own context.",
@@ -85,7 +85,7 @@ const query = new URLSearchParams(location.search);
 let language = query.get("lang") === "en" ? "en" : "es";
 let category = "all";
 let dialogTrigger = null;
-const categories = ["all", "play", "furniture", "shade", "landscape"];
+const categories = ["all", "play", "indoor", "furniture", "shade", "landscape"];
 const search = document.getElementById("family-search");
 const sorter = document.getElementById("sort");
 const grid = document.getElementById("resource-grid");
@@ -163,7 +163,7 @@ function updateLanguage() {
   });
   document.getElementById("menu").setAttribute("aria-label", language === "es" ? "Principal" : "Main navigation");
   document.getElementById("categories").setAttribute("aria-label", language === "es" ? "Categorías" : "Categories");
-  document.getElementById("hero-img").alt = language === "es" ? "Vista axonométrica del juego infantil Cintas" : "Axonometric view of Cintas Playground";
+  document.getElementById("hero-img").alt = language === "es" ? "Vista axonométrica del Circuito Ronda Rosa" : "Axonometric view of the Ronda Rosa Play Circuit";
   search.placeholder = t("searchPlaceholder");
   close.setAttribute("aria-label", t("close"));
   renderFilters();
