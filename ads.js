@@ -1,7 +1,7 @@
 import { adsEnabled, adUnits } from "./ad-units.js";
 
 const publisher = "https://traza-libre.vercel.app";
-const adFrame = "https://traza-libre-juan-e7b2.vercel.app/publicidad-marco.html";
+const adFrame = "./publicidad-marco.html";
 const wide = matchMedia("(min-width: 780px)");
 const mobileFits = matchMedia("(min-width: 320px)");
 const rectangleFits = matchMedia("(min-width: 300px)");
@@ -55,11 +55,24 @@ export function updatePlacements(language) {
       current.title = title;
       continue;
     }
+    if (unit === "native") {
+      const parsed = document.createElement("template");
+      parsed.innerHTML = markup;
+      const vendorCode = parsed.content.querySelector("script[src]");
+      const ad = parsed.content.querySelector("div[id]");
+      ad.dataset.unit = unit;
+      const invoke = document.createElement("script");
+      invoke.src = vendorCode.src;
+      invoke.async = true;
+      invoke.dataset.cfasync = "false";
+      box.replaceChildren(ad, invoke);
+      continue;
+    }
     const frame = document.createElement("iframe");
     frame.dataset.unit = unit;
     frame.title = title;
     frame.loading = "lazy";
-    frame.sandbox = "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox";
+    frame.sandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.src = adFrame + "?unit=" + encodeURIComponent(unit);
     box.replaceChildren(frame);
