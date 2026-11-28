@@ -1,5 +1,7 @@
 import { adsEnabled, adUnits } from "./ad-units.js";
 
+const publisher = "https://traza-libre.vercel.app";
+const adFrame = "https://traza-libre-juan-e7b2.vercel.app/publicidad-marco.html";
 const wide = matchMedia("(min-width: 780px)");
 const mobileFits = matchMedia("(min-width: 320px)");
 const rectangleFits = matchMedia("(min-width: 300px)");
@@ -31,7 +33,7 @@ function formatFor(placement) {
 export function updatePlacements(language) {
   for (const { element, box, label, placement } of slots) {
     const format = formatFor(placement);
-    const markup = !isPreview && adsEnabled && format ? adUnits[format.unit] : "";
+    const markup = !isPreview && adsEnabled && location.origin === publisher && format ? adUnits[format.unit] : "";
     element.hidden = !format || !(isPreview || markup);
     if (element.hidden) {
       box.replaceChildren();
@@ -57,11 +59,9 @@ export function updatePlacements(language) {
     frame.dataset.unit = unit;
     frame.title = title;
     frame.loading = "lazy";
-    frame.sandbox = "allow-scripts allow-popups allow-popups-to-escape-sandbox";
-    frame.srcdoc = `<!doctype html><meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <style>html,body{margin:0;padding:0} iframe{border:0}</style>
-      ${markup}`;
+    frame.sandbox = "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.src = adFrame + "?unit=" + encodeURIComponent(unit);
     box.replaceChildren(frame);
   }
 }
