@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#222e25">
+  <meta name="description" content="Herramientas de arquitectura. Arma un programa, dibuja relaciones, explora un proyecto y revisa tu entrega.">
+  <title>Taller de arquitectura · Traza Libre</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./taller.css">
+  <script type="module" src="./taller.js"></script>
+</head>
+<body>
+  <a class="skip" href="#herramientas">Saltar al taller</a>
+  <header class="topbar workshop-header">
+    <div class="t-shell">
+      <a href="./" class="brand" aria-label="Traza Libre, inicio"><img src="./assets/mark.svg" alt="" width="35" height="35">Traza<span>Libre</span></a>
+      <nav aria-label="Traza Libre">
+        <a aria-current="page" href="./taller.html">Taller</a>
+        <a href="./#familias">Biblioteca Revit</a>
+        <a href="./tutoriales.html">Tutoriales</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="t-shell" id="herramientas">
+    <section class="t-hero" aria-labelledby="t-title">
+      <div>
+        <p class="t-kicker">Taller de arquitectura</p>
+        <h1 id="t-title">Del encargo<br>a la <em>entrega.</em></h1>
+        <p>Programa, conecta y revisa tus proyectos en un mismo lugar.</p>
+      </div>
+      <figure class="t-hero-art">
+        <img src="./assets/patio-hexagono-vivo.webp" alt="Axonometría del Patio Hexágono Vivo, con gradería y juegos alrededor de un árbol" width="1000" height="800" fetchpriority="high">
+        <figcaption>Patio Hexágono Vivo</figcaption>
+      </figure>
+    </section>
+
+    <nav class="tool-nav" aria-label="Herramientas del taller">
+      <a href="#programa">Programa de áreas</a>
+      <a href="#relaciones">Relaciones</a>
+      <a href="#proyecto">Proyecto por capas</a>
+      <a href="#revision">Revisor de láminas</a>
+      <a href="#encargo">Encargo de diseño</a>
+    </nav>
+
+    <section id="programa" data-tool>
+      <div class="tool-heading">
+        <div><h2>Programa de áreas</h2><p>Organiza ambientes por zona y compara dos alternativas. Áreas útiles de ejemplo en metros cuadrados.</p></div>
+        <button class="t-button" type="button" id="export-program">Descargar Excel</button>
+      </div>
+      <div class="t-columns program-layout">
+        <div class="t-card">
+          <div class="card-bar">
+            <div class="segments" aria-label="Propuesta activa" id="proposal-tabs">
+              <button type="button" data-proposal="0">Propuesta A</button>
+              <button type="button" data-proposal="1">Propuesta B</button>
+            </div>
+            <button class="t-button subtle" type="button" id="clone-program">Copiar a la otra</button>
+          </div>
+          <label class="field project-name">Nombre de la propuesta<input id="proposal-name" maxlength="55"></label>
+          <div class="table-scroll" tabindex="0" aria-label="Cuadro editable de ambientes">
+            <table class="program-table">
+              <thead><tr><th>Ambiente</th><th>Zona</th><th>Cant.</th><th>m² / und.</th><th>Total m²</th><th><span class="sr-only">Acción</span></th></tr></thead>
+              <tbody id="program-rows"></tbody>
+            </table>
+          </div>
+          <div class="card-bottom">
+            <button class="t-button outline" type="button" id="add-room">Añadir ambiente</button>
+            <a class="text-link" href="#relaciones">Abrir relaciones</a>
+          </div>
+        </div>
+        <aside class="t-card t-summary">
+          <h3>Comparación de áreas</h3>
+          <div id="program-totals" class="metrics"></div>
+          <p class="metric-caption" id="program-difference" aria-live="polite"></p>
+          <h4>Distribución de la propuesta activa</h4>
+          <div id="program-chart" class="area-bars"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="relaciones" data-tool hidden>
+      <div class="tool-heading"><div><h2>Diagrama de relaciones</h2><p>Vincula ambientes del programa y arrastra las burbujas para ensayar su organización.</p></div><a class="t-button outline" href="#programa">Editar programa</a></div>
+      <div class="t-columns visual-layout">
+        <div class="t-card drawing-card">
+          <div class="drawing-title"><h3 id="diagram-title"></h3><button type="button" class="t-button subtle" id="reset-diagram">Reordenar</button></div>
+          <canvas id="relation-canvas" class="t-canvas relation-canvas" width="1240" height="760" role="img" aria-label="Diagrama esquemático de los ambientes. Las relaciones también aparecen en forma de lista."></canvas>
+          <div class="diagram-key"><span class="near">Juntos</span><span class="independent">Acceso independiente</span><span class="separate">Separados</span></div>
+        </div>
+        <div class="t-card side-card">
+          <h3>Vincular ambientes</h3>
+          <form id="relation-form">
+            <label class="field">Desde<select id="relation-from" required></select></label>
+            <label class="field">Hasta<select id="relation-to" required></select></label>
+            <label class="field">Relación<select id="relation-kind"><option value="near">Deben estar juntos</option><option value="independent">Acceso independiente</option><option value="separate">Conviene separarlos</option></select></label>
+            <button class="t-button" type="submit" id="add-relation">Guardar relación</button>
+          </form>
+          <ul id="relation-list" class="compact-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyecto" data-tool hidden>
+      <div class="tool-heading"><div><h2>Proyecto por capas</h2><p>Colegio Patio Hexagonal · anteproyecto didáctico.</p></div></div>
+      <div class="t-columns visual-layout">
+        <div class="t-card drawing-card">
+          <div class="drawing-title"><h3>Planta de implantación</h3><span>Esquema conceptual</span></div>
+          <canvas id="project-canvas" class="t-canvas" width="1240" height="760" role="img" aria-label="Esquema de un colegio con tres pabellones y un patio central."></canvas>
+        </div>
+        <div class="t-card side-card">
+          <h3>Decisiones de diseño</h3>
+          <div class="layer-list" id="project-layers"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="revision" data-tool hidden>
+      <div class="tool-heading"><div><h2>Revisor de láminas</h2><p>Abre una lámina, marca qué falta y descarga un informe de correcciones.</p></div><button type="button" class="t-button" id="export-review">Descargar informe PDF</button></div>
+      <div class="t-columns visual-layout review-layout">
+        <div class="t-card drawing-card">
+          <div class="drawing-title"><h3>Documento de revisión</h3></div>
+          <label class="field upload-field">Lámina PDF o imagen<input id="review-file" type="file" accept=".pdf,image/png,image/jpeg,image/webp"></label>
+          <div id="review-preview" class="file-preview"><p>Selecciona un documento para verlo aquí. Puedes usar la lista sin adjuntar un archivo.</p></div>
+          <label class="field">Nombre de la lámina<input id="review-title" maxlength="100" placeholder="Ej. A-03 · Planta primer piso"></label>
+        </div>
+        <div class="t-card side-card">
+          <h3>Lista de control</h3>
+          <div id="review-checklist" class="review-list"></div>
+          <label class="field">Observaciones generales<textarea id="review-notes" rows="3" maxlength="1200"></textarea></label>
+        </div>
+      </div>
+    </section>
+
+    <section id="encargo" data-tool hidden>
+      <div class="tool-heading"><div><h2>Un encargo, varias soluciones</h2><p>Compara tres propuestas de ejemplo sobre el mismo patio escolar.</p></div><button type="button" class="t-button outline" id="export-brief">Descargar planta base PDF</button></div>
+      <div class="brief t-card">
+        <h3>Patio escolar abierto</h3><p>Ubica una zona de juego, un área de espera con sombra y un paso continuo entre los dos accesos. Trabaja dentro del mismo hexágono y conserva el árbol central.</p>
+      </div>
+      <div id="challenge-cards" class="challenge-cards"></div>
+      <div class="t-columns visual-layout">
+        <div class="t-card drawing-card">
+          <div class="drawing-title"><h3 id="challenge-title"></h3><span>Planta conceptual</span></div>
+          <canvas id="challenge-canvas" class="t-canvas" width="1240" height="760" role="img" aria-label="Planta conceptual de la solución seleccionada para el patio escolar."></canvas>
+        </div>
+        <div class="t-card side-card">
+          <h3>Tu propuesta</h3>
+          <button type="button" class="t-button outline" id="draft-layout">Editar mi planta</button>
+          <div id="layout-controls" hidden>
+            <label class="field">Elemento que vas a mover<select id="layout-feature"><option value="play">Juego</option><option value="shade">Sombra</option><option value="wait">Espera</option><option value="path">Paso central</option></select></label>
+            <p class="small-note">Toca la planta para ubicarlo o ajusta su posición con los controles.</p>
+            <label class="field">Posición horizontal<input type="range" id="layout-x" min="110" max="510" step="1"></label>
+            <label class="field">Posición vertical<input type="range" id="layout-y" min="105" max="275" step="1"></label>
+          </div>
+          <label class="field">Título<input id="challenge-name" maxlength="85" placeholder="Ej. Dos patios, un recorrido"></label>
+          <label class="field">¿Cómo organizaste el patio?<textarea id="challenge-notes" maxlength="1800" rows="4" placeholder="Describe qué sucede al llegar y dónde quedan el juego y la sombra."></textarea></label>
+          <div class="challenge-actions">
+            <button type="button" class="t-button" id="export-challenge">Exportar propuesta</button>
+            <label class="t-button outline file-button">Abrir propuesta<input type="file" accept=".json,application/json" id="import-challenge"></label>
+          </div>
+          <p class="small-note">Comparte el archivo con otra persona para que lo abra en este taller.</p>
+        </div>
+      </div>
+    </section>
+    <noscript><p>Activa JavaScript para usar las herramientas interactivas del taller.</p></noscript>
+    <p id="t-status" class="t-status" role="status" hidden></p>
+    <footer class="t-footer"><p>Los cambios se guardan en este navegador. La lámina adjunta se mantiene abierta durante la sesión.</p><a href="./">Traza Libre</a></footer>
+  </main>
+</body>
+</html>

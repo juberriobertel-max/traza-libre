@@ -5,7 +5,7 @@ import { updatePlacements } from "./ads.js";
 const copy = {
   es: {
     title: "Traza Libre — Familias Revit gratuitas", skip: "Saltar al contenido",
-    navFamilies: "Familias Revit", navProjects: "Proyectos", navGuides: "Guías",
+    navWorkshop: "Taller", navFamilies: "Familias Revit", navProjects: "Proyectos", navGuides: "Guías",
     heroTag: "Biblioteca BIM gratuita", heroTitle: "Recursos para", heroAccent: "diseñar mejor.",
     heroText: "Descarga familias Revit y explora recursos de arquitectura para tus entregas, estudios y proyectos profesionales.",
     explore: "Explorar familias", featured: "Familia destacada", featureName: "Circuito Ronda Rosa",
@@ -24,7 +24,7 @@ const copy = {
   },
   en: {
     title: "Traza Libre — Free Revit families", skip: "Skip to content",
-    navFamilies: "Revit families", navProjects: "Projects", navGuides: "Guides",
+    navWorkshop: "Workshop", navFamilies: "Revit families", navProjects: "Projects", navGuides: "Guides",
     heroTag: "Free BIM library", heroTitle: "Resources for", heroAccent: "better design.",
     heroText: "Download Revit families and explore architecture resources for your studio, coursework and professional projects.",
     explore: "Browse families", featured: "Featured family", featureName: "Ronda Rosa Play Circuit",
