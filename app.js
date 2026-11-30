@@ -1,3 +1,4 @@
+import { familyCard, familyDetails } from "./family-views.js";
 import { families } from "./catalogue.js";
 import { fileSizes } from "./file-sizes.js";
 import { updatePlacements } from "./ads.js";
@@ -104,15 +105,7 @@ const dialogBody = document.getElementById("dialog-body");
 const close = dialog.querySelector(".dialog-close");
 const t = (key) => copy[language][key];
 const normalize = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
-const image = (item) => "./assets/" + item.id + ".webp";
-const file = (item) => "./familias/" + item.file;
 const familyById = (id) => families.find((item) => item.id === id);
-const number = (value, digits = 2) => new Intl.NumberFormat(language, { maximumFractionDigits: digits }).format(value);
-
-function weight(item) {
-  const bytes = fileSizes[item.file];
-  return bytes < 1_000_000 ? number(bytes / 1000, 0) + " KB" : number(bytes / 1_000_000, 1) + " MB";
-}
 
 function renderFilters() {
   document.getElementById("categories").innerHTML = categories.map((key) => `
@@ -131,24 +124,7 @@ function renderGrid() {
   if (sorter.value === "light") visible.sort((a, b) => fileSizes[a.file] - fileSizes[b.file]);
   const count = visible.length;
   document.getElementById("result-count").textContent = count + " " + t(count === 1 ? "one" : "many");
-  grid.innerHTML = visible.map((item) => {
-    const data = item[language];
-    return `<article class="resource">
-      <button class="resource-visual" type="button" data-resource="${item.id}" aria-label="${data.name}">
-        <img src="${image(item)}" alt="" loading="lazy" ${item.collection ? 'class="collection-preview" width="1000" height="800"' : 'width="1400" height="1050"'}>
-        <span class="file-tag">.RFA</span>
-      </button>
-      <div class="resource-body">
-        <span class="resource-type">${t(item.category)}</span>
-        <h3><button class="resource-title" type="button" data-resource="${item.id}">${data.name}</button></h3>
-        <p class="resource-desc">${data.description}</p>
-        <div class="resource-bottom">
-          <span>Revit ${item.version} · ${weight(item)}</span>
-          <a href="${file(item)}" download aria-label="${t("download")} · ${data.name}">${t("free")}</a>
-        </div>
-      </div>
-    </article>`;
-  }).join("") || `<p class="empty">${t("empty")}</p>`;
+  grid.innerHTML = visible.map(item => familyCard(item, language, t)).join("") || `<p class="empty">${t("empty")}</p>`;
 }
 
 function updateLanguage() {
@@ -172,26 +148,7 @@ function updateLanguage() {
 function openFamily(item, triggeredBy) {
   if (!item) return;
   dialogTrigger = triggeredBy;
-  const content = item[language];
-  const preview = `<img class="dialog-image${item.collection ? ' collection-preview' : ''}" src="${image(item)}" alt="${content.name}" ${item.collection ? 'width="1000" height="800"' : 'width="1400" height="1050"'}>`;
-  dialogBody.innerHTML = `
-    ${item.plan ? `
-      <div class="family-views">
-        <figure><img src="${image(item)}" alt="${content.name}" width="1000" height="800"><figcaption>${t("modelView")}</figcaption></figure>
-        <figure><img src="./assets/${item.id}-planta.webp" alt="${content.name}" width="1000" height="800"><figcaption>${t("planView")}</figcaption></figure>
-      </div>` : preview}
-    <div class="dialog-content">
-      <p class="kicker section-kicker">${t(item.category)} · .RFA</p>
-      <h2 id="dialog-title">${content.name}</h2>
-      <p>${content.description}</p>
-      <p>${content.detail}</p>
-      <dl class="specs">
-        <div><dt>${t("version")}</dt><dd>Revit ${item.version}</dd></div>
-        <div><dt>${t("dimensions")}</dt><dd>${item.dimensions.map((part) => number(part)).join(" × ")} m</dd></div>
-        <div><dt>${t("size")}</dt><dd>${weight(item)}</dd></div>
-      </dl>
-      <a class="button inverse" href="${file(item)}" download>${t("download")}</a>
-    </div>`;
+  dialogBody.innerHTML = familyDetails(item, language, t);
   dialog.showModal();
   close.focus();
 }
