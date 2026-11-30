@@ -1,4 +1,9 @@
 export const fileSizes = {
+  "TL_Sofa_Chaise_2026.rfa": 577536,
+  "TL_Cama_Doble_2026.rfa": 528384,
+  "TL_Comedor_4_6_2026.rfa": 667648,
+  "TL_Isla_Fregadero_2026.rfa": 561152,
+  "TL_Armario_Modular_2026.rfa": 524288,
   "TL_Celosia_Branquia.rfa": 532480,
   "TL_Banca_Duna.rfa": 520192,
   "TL_Marquesina_Manta.rfa": 532480,

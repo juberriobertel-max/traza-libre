@@ -166,6 +166,12 @@ dialog::backdrop{background:#1e281be0}
 
 /* Keep the complete axonometric in view for the author furniture collection. */
 .resource-visual img.collection-preview,.dialog-image.collection-preview{object-fit:contain;background:#f3efe5}
+.furniture-kit{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1rem;margin-bottom:.9rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:5px;background:var(--soft)}
+.furniture-kit p{margin:.12rem 0 0;color:var(--muted);font-size:.9rem}
+.family-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
+.family-views figure{margin:0;background:#fff}
+.family-views img{width:100%;height:auto;aspect-ratio:5/4;object-fit:contain}
+.family-views figcaption{padding:.45rem .65rem;text-align:center;color:var(--muted);font-size:.84rem}
 
 .guide-tutorial{display:flex;text-decoration:none}
 .guide-tutorial:hover strong{text-decoration:underline;text-underline-offset:.2em}

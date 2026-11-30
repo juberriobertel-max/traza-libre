@@ -13,6 +13,9 @@ const copy = {
     searchLabel: "Buscar familias", searchPlaceholder: "Buscar una familia…", sortLabel: "Orden",
     sortFeatured: "Destacadas", sortAZ: "Nombre A–Z", sortLight: "Menor tamaño",
     all: "Todas", curtain: "Muros cortina", outdoor: "Patios y parques", urban: "Mobiliario urbano", seating: "Asientos", tables: "Mesas", storage: "Almacenamiento", reading: "Lectura", dividers: "Divisores", play: "Juegos", indoor: "Ludotecas", furniture: "Mobiliario", shade: "Sombra", landscape: "Paisajismo",
+    residential: "Vivienda", modelView: "Vista 3D", planView: "Vista en planta",
+    furnitureKitTitle: "Mobiliario paramétrico de vivienda", furnitureKitText: "Cinco familias de Revit 2026 con texturas y vistas en planta y 3D.",
+    furnitureKitDownload: "Descargar ZIP con texturas",
     one: "familia", many: "familias", free: "Descargar", download: "Descargar .RFA", close: "Cerrar",
     version: "Versión", size: "Peso", dimensions: "Dimensiones", count: "Tipos", empty: "No encontramos familias para esa búsqueda.",
     projectTag: "Estudios de diseño", projectIntro: "Ideas de implantación que puedes adaptar a tu contexto.",
@@ -32,6 +35,9 @@ const copy = {
     searchLabel: "Search families", searchPlaceholder: "Search for a family…", sortLabel: "Sort",
     sortFeatured: "Featured", sortAZ: "Name A–Z", sortLight: "Smallest file",
     all: "All", curtain: "Curtain walls", outdoor: "Playgrounds and parks", urban: "Street furniture", seating: "Seating", tables: "Tables", storage: "Storage", reading: "Reading", dividers: "Dividers", play: "Play", indoor: "Playrooms", furniture: "Furniture", shade: "Shade", landscape: "Landscape",
+    residential: "Residential", modelView: "3D view", planView: "Floor plan",
+    furnitureKitTitle: "Parametric residential furniture", furnitureKitText: "Five Revit 2026 families with textures, floor plans and 3D views.",
+    furnitureKitDownload: "Download ZIP with textures",
     one: "family", many: "families", free: "Download", download: "Download .RFA", close: "Close",
     version: "Version", size: "File size", dimensions: "Dimensions", count: "Types", empty: "No families match your search.",
     projectTag: "Design studies", projectIntro: "Site planning ideas to adapt to your own context.",
@@ -84,10 +90,10 @@ const articles = {
 
 const query = new URLSearchParams(location.search);
 let language = query.get("lang") === "en" ? "en" : "es";
-const collectionCategory = new Map([["exterior", "outdoor"], ["fachadas", "curtain"]]);
+const collectionCategory = new Map([["exterior", "outdoor"], ["fachadas", "curtain"], ["vivienda", "residential"]]);
 let category = collectionCategory.get(query.get("coleccion")) ?? "all";
 let dialogTrigger = null;
-const categories = ["all", "curtain", "outdoor", "urban", "seating", "tables", "storage", "reading", "dividers", "play", "indoor", "furniture", "shade", "landscape"];
+const categories = ["all", "residential", "curtain", "outdoor", "urban", "seating", "tables", "storage", "reading", "dividers", "play", "indoor", "furniture", "shade", "landscape"];
 const search = document.getElementById("family-search");
 const sorter = document.getElementById("sort");
 const grid = document.getElementById("resource-grid");
@@ -165,8 +171,13 @@ function openFamily(item, triggeredBy) {
   if (!item) return;
   dialogTrigger = triggeredBy;
   const content = item[language];
+  const preview = `<img class="dialog-image${item.collection ? ' collection-preview' : ''}" src="${image(item)}" alt="${content.name}" ${item.collection ? 'width="1000" height="800"' : 'width="1400" height="1050"'}>`;
   dialogBody.innerHTML = `
-    <img class="dialog-image${item.collection ? ' collection-preview' : ''}" src="${image(item)}" alt="${content.name}" ${item.collection ? 'width="1000" height="800"' : 'width="1400" height="1050"'}>
+    ${item.plan ? `
+      <div class="family-views">
+        <figure><img src="${image(item)}" alt="${content.name}" width="1000" height="800"><figcaption>${t("modelView")}</figcaption></figure>
+        <figure><img src="./assets/${item.id}-planta.webp" alt="${content.name}" width="1000" height="800"><figcaption>${t("planView")}</figcaption></figure>
+      </div>` : preview}
     <div class="dialog-content">
       <p class="kicker section-kicker">${t(item.category)} · .RFA</p>
       <h2 id="dialog-title">${content.name}</h2>
