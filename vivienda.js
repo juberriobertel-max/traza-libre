@@ -3,6 +3,11 @@ import { familyDetails } from "./family-views.js";
 
 const strings = {
   residential: "Vivienda",
+  urban: "Mobiliario urbano",
+  shade: "Sombra",
+  landscape: "Paisajismo",
+  seating: "Asientos",
+  dividers: "Divisores",
   modelView: "Vista 3D",
   planView: "Vista en planta",
   version: "Versión",

@@ -17,6 +17,7 @@ const copy = {
     residential: "Vivienda", modelView: "Vista 3D", planView: "Vista en planta",
     furnitureKitTitle: "Mobiliario paramétrico de vivienda", furnitureKitText: "Cinco familias de Revit 2026 con texturas y vistas en planta y 3D.",
     furnitureKitDownload: "Descargar ZIP con texturas",
+    linear: "Lineales", linearTitle: "Familias lineales y paramétricas", linearText: "Calles, recorridos y módulos ajustables para Revit 2026.", linearOpen: "Ver las 13 familias",
     furnitureCollection: "Mobiliario de vivienda", viewFurnitureCollection: "Ver las 5 familias",
     one: "familia", many: "familias", free: "Descargar", download: "Descargar .RFA", close: "Cerrar",
     version: "Versión", size: "Peso", dimensions: "Dimensiones", count: "Tipos", empty: "No encontramos familias para esa búsqueda.",
@@ -40,6 +41,7 @@ const copy = {
     residential: "Residential", modelView: "3D view", planView: "Floor plan",
     furnitureKitTitle: "Parametric residential furniture", furnitureKitText: "Five Revit 2026 families with textures, floor plans and 3D views.",
     furnitureKitDownload: "Download ZIP with textures",
+    linear: "Line-based", linearTitle: "Line-based and parametric families", linearText: "Streets, walkways and adjustable modules for Revit 2026.", linearOpen: "View all 13 families",
     furnitureCollection: "Residential furniture", viewFurnitureCollection: "View all 5 families",
     one: "family", many: "families", free: "Download", download: "Download .RFA", close: "Close",
     version: "Version", size: "File size", dimensions: "Dimensions", count: "Types", empty: "No families match your search.",
@@ -93,10 +95,10 @@ const articles = {
 
 const query = new URLSearchParams(location.search);
 let language = query.get("lang") === "en" ? "en" : "es";
-const collectionCategory = new Map([["exterior", "outdoor"], ["fachadas", "curtain"], ["vivienda", "residential"]]);
+const collectionCategory = new Map([["exterior", "outdoor"], ["fachadas", "curtain"], ["vivienda", "residential"], ["lineales", "linear"]]);
 let category = collectionCategory.get(query.get("coleccion")) ?? "all";
 let dialogTrigger = null;
-const categories = ["all", "residential", "curtain", "outdoor", "urban", "seating", "tables", "storage", "reading", "dividers", "play", "indoor", "furniture", "shade", "landscape"];
+const categories = ["all", "linear", "residential", "curtain", "outdoor", "urban", "seating", "tables", "storage", "reading", "dividers", "play", "indoor", "furniture", "shade", "landscape"];
 const search = document.getElementById("family-search");
 const sorter = document.getElementById("sort");
 const grid = document.getElementById("resource-grid");
@@ -117,7 +119,9 @@ function renderGrid() {
   const tokens = normalize(search.value).split(/\s+/).filter(Boolean);
   const visible = families.filter((item) => {
     const description = `${item.es.name} ${item.en.name} ${t(item.category)} ${item.version} ${item.keywords} ${item[language].description}`;
-    const inCategory = category === "outdoor" ? item.collection === "patios-y-parques" : category === "all" || item.category === category;
+    const inCategory = category === "outdoor" ? item.collection === "patios-y-parques"
+      : category === "linear" ? item.collection === "lineales"
+      : category === "all" || item.category === category;
     return inCategory && tokens.every((token) => normalize(description).includes(token));
   });
   if (sorter.value === "az") visible.sort((a, b) => a[language].name.localeCompare(b[language].name, language));

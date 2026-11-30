@@ -16,7 +16,7 @@ function weight(item, language) {
 function previewLink(item, className, label, markup, staticCard) {
   const attrs = 'class="' + className + '" data-resource="' + item.id + '" aria-label="' + label + '"';
   return staticCard
-    ? '<a ' + attrs + ' href="' + plan(item) + '">' + markup + '</a>'
+    ? '<a ' + attrs + ' href="' + (item.plan ? plan(item) : image(item)) + '">' + markup + '</a>'
     : '<button ' + attrs + ' type="button">' + markup + '</button>';
 }
 
@@ -56,7 +56,7 @@ export function familyDetails(item, language, t) {
     + '<p>' + content.detail + '</p>'
     + '<dl class="specs">'
     + '<div><dt>' + t("version") + '</dt><dd>Revit ' + item.version + '</dd></div>'
-    + '<div><dt>' + t("dimensions") + '</dt><dd>' + item.dimensions.map(part => number(part, language)).join(" × ") + ' m</dd></div>'
+    + (item.dimensions?.length ? '<div><dt>' + t("dimensions") + '</dt><dd>' + item.dimensions.map(part => number(part, language)).join(" × ") + ' m</dd></div>' : "")
     + '<div><dt>' + t("size") + '</dt><dd>' + weight(item, language) + '</dd></div>'
     + '</dl>'
     + '<a class="button inverse" href="' + file(item) + '" download>' + t("download") + '</a>'
