@@ -1,4 +1,7 @@
 export const fileSizes = {
+  "TL_Celosia_Branquia.rfa": 532480,
+  "TL_Banca_Duna.rfa": 520192,
+  "TL_Marquesina_Manta.rfa": 532480,
   "Circuito_Ronda_Rosa.rfa": 786432,
   "Ludoteca_Nube_Circular.rfa": 1294336,
   "Ludoteca_Colmena_y_Cuentos.rfa": 1163264,
