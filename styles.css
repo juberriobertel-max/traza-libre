@@ -89,8 +89,9 @@ h2{font-size:clamp(3.3rem,5vw,4.85rem);letter-spacing:-.027em}
 .resource-title:hover{text-decoration:underline;text-underline-offset:.10em}
 .resource-desc{font-size:.89rem;color:var(--muted);margin-bottom:.68rem}
 .resource-bottom{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:auto;padding-top:.65rem;border-top:1px solid var(--line);font-size:.8rem}
-.resource-bottom a{font-weight:700;color:#3b6136;padding:.35rem 0}
-.resource-bottom a:hover{text-decoration:underline}
+.resource-bottom :is(a,button){font-weight:700;color:#3b6136;padding:.35rem 0}
+.resource-bottom button{border:0;background:none;text-align:left}
+.resource-bottom :is(a,button):hover{text-decoration:underline}
 .empty{grid-column:1/-1;padding:2.6rem 1rem;text-align:center;border:1px dashed var(--line);color:var(--muted)}
 .advertising{width:min(100%,1250px);padding:0;margin:1.65rem auto 0;display:grid;justify-items:center;gap:.42rem}
 .advertising-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
@@ -132,6 +133,13 @@ dialog::backdrop{background:#1e281be0}
 .dialog-content{padding:1.5rem}
 .dialog-content h2{font-size:clamp(2.6rem,6vw,3.75rem);margin:.2rem 0 .6rem}
 .dialog-content p:not(.kicker){margin-bottom:.72rem}
+.dialog-content:has(+ .family-actions){padding-bottom:0}
+.family-actions{display:flex;flex-wrap:wrap;align-items:flex-start;row-gap:1.25rem;padding-bottom:1.5rem}
+.family-download{flex:1 0 12rem;padding:0 1.5rem}
+.family-actions .advertising{width:300px;max-width:100%;margin:0 auto}
+@media(min-width:560px){
+  .family-actions .advertising{margin:0 1.5rem}
+}
 .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
 .specs div{border:1px solid var(--line);border-radius:4px;padding:.55rem}
 .specs dt{font-size:.8rem;color:var(--muted)}

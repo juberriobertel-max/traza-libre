@@ -4,14 +4,8 @@ const publisher = "https://traza-libre.vercel.app";
 const adFrame = "./publicidad-marco.html";
 const wide = matchMedia("(min-width: 780px)");
 const mobileFits = matchMedia("(min-width: 320px)");
-const rectangleFits = matchMedia("(min-width: 300px)");
+const detailBannerFits = matchMedia("(min-width: 345px)");
 const isPreview = new URLSearchParams(location.search).get("ads") === "preview";
-const slots = Array.from(document.querySelectorAll("[data-ad-slot]"), (element) => ({
-  element,
-  box: element.querySelector("[data-ad-space]"),
-  label: element.querySelector("[data-ad-label]"),
-  placement: element.dataset.adSlot,
-}));
 
 const copy = {
   es: { ad: "Publicidad", preview: "Vista previa de publicidad" },
@@ -24,15 +18,17 @@ function formatFor(placement) {
     if (mobileFits.matches) return { unit: "mobile", width: 320, height: 50 };
     return null;
   }
-  if (placement === "catalogue") {
-    return rectangleFits.matches ? { unit: "rectangle", width: 300, height: 250 } : null;
+  if (placement === "family") {
+    return detailBannerFits.matches ? { unit: "rectangle", width: 300, height: 250 } : null;
   }
   return { unit: "native", width: 980, height: wide.matches ? 220 : 280 };
 }
 
-export function updatePlacements(language) {
-  for (const { element, box, label, placement } of slots) {
-    const format = formatFor(placement);
+export function updatePlacements(language, root = document) {
+  for (const element of root.querySelectorAll("[data-ad-slot]")) {
+    const box = element.querySelector("[data-ad-space]");
+    const label = element.querySelector("[data-ad-label]");
+    const format = formatFor(element.dataset.adSlot);
     const markup = !isPreview && adsEnabled && location.origin === publisher && format ? adUnits[format.unit] : "";
     element.hidden = !format || !(isPreview || markup);
     if (element.hidden) {
@@ -78,6 +74,6 @@ export function updatePlacements(language) {
   }
 }
 
-for (const layout of [wide, mobileFits, rectangleFits]) {
+for (const layout of [wide, mobileFits, detailBannerFits]) {
   layout.addEventListener("change", () => updatePlacements(document.documentElement.lang));
 }
