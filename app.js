@@ -19,7 +19,7 @@ const copy = {
     furnitureKitDownload: "Descargar ZIP con texturas",
     linear: "Lineales", linearTitle: "Familias lineales y paramétricas", linearText: "Calles, recorridos y módulos ajustables para Revit 2026.", linearOpen: "Ver las 13 familias",
     furnitureCollection: "Mobiliario de vivienda", viewFurnitureCollection: "Ver las 5 familias",
-    one: "familia", many: "familias", free: "Descargar", download: "Descargar .RFA", close: "Cerrar",
+    one: "familia", many: "familias", free: "Descargar", details: "Ver ficha", download: "Descargar .RFA", close: "Cerrar",
     version: "Versión", size: "Peso", dimensions: "Dimensiones", count: "Tipos", empty: "No encontramos familias para esa búsqueda.",
     projectTag: "Estudios de diseño", projectIntro: "Ideas de implantación que puedes adaptar a tu contexto.",
     studyType: "Anteproyecto conceptual", studyTitle: "Un patio escolar para explorar",
@@ -43,7 +43,7 @@ const copy = {
     furnitureKitDownload: "Download ZIP with textures",
     linear: "Line-based", linearTitle: "Line-based and parametric families", linearText: "Streets, walkways and adjustable modules for Revit 2026.", linearOpen: "View all 13 families",
     furnitureCollection: "Residential furniture", viewFurnitureCollection: "View all 5 families",
-    one: "family", many: "families", free: "Download", download: "Download .RFA", close: "Close",
+    one: "family", many: "families", free: "Download", details: "View details", download: "Download .RFA", close: "Close",
     version: "Version", size: "File size", dimensions: "Dimensions", count: "Types", empty: "No families match your search.",
     projectTag: "Design studies", projectIntro: "Site planning ideas to adapt to your own context.",
     studyType: "Concept design", studyTitle: "A school courtyard for exploration",
@@ -154,6 +154,8 @@ function openFamily(item, triggeredBy) {
   dialogTrigger = triggeredBy;
   dialogBody.innerHTML = familyDetails(item, language, t);
   dialog.showModal();
+  updatePlacements(language, dialogBody);
+  dialog.scrollTop = 0;
   close.focus();
 }
 
@@ -202,5 +204,9 @@ search.addEventListener("input", renderGrid);
 sorter.addEventListener("change", renderGrid);
 close.addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
-dialog.addEventListener("close", () => { if (dialogTrigger?.isConnected) dialogTrigger.focus(); });
+dialog.addEventListener("close", () => {
+  if (dialog.open) return;
+  dialogBody.replaceChildren();
+  if (dialogTrigger?.isConnected) dialogTrigger.focus();
+});
 updateLanguage();
