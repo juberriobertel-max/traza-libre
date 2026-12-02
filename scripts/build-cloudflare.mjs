@@ -63,7 +63,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   if (!entry.isFile() || !/\.(?:html|js|css|webmanifest)$/.test(name)) continue;
   if (!name.endsWith(".html")) {
     const content = await readFile(path, "utf8");
-    await save(name, name === "ad-units.js" ? content.replace("adsEnabled = true", "adsEnabled = false") : content);
+    await save(name, content);
     continue;
   }
   const original = await readFile(path, "utf8");

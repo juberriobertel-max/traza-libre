@@ -1,6 +1,6 @@
 import { adsEnabled, adUnits } from "./ad-units.js";
 
-const publisher = "https://traza-libre.vercel.app";
+const publisher = "https://traza-libre.pages.dev";
 const adFrame = "./publicidad-marco.html";
 const wide = matchMedia("(min-width: 780px)");
 const mobileFits = matchMedia("(min-width: 320px)");

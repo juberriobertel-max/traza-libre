@@ -32,7 +32,7 @@ const formats = {
   }
 };
 const unit = new URLSearchParams(location.search).get("unit");
-const publisher = "https://traza-libre.vercel.app";
+const publisher = "https://traza-libre.pages.dev";
 if (location.origin === publisher && document.referrer && new URL(document.referrer).origin === publisher) {
   if (Object.hasOwn(formats, unit)) {
     window.atOptions = formats[unit];
