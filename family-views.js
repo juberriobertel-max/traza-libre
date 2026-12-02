@@ -3,6 +3,7 @@ import { fileSizes } from "./file-sizes.js";
 const image = item => "./assets/" + item.id + ".webp";
 const plan = item => "./assets/" + item.id + "-planta.webp";
 const file = item => "./familias/" + item.file;
+const ficha = (item, language) => "/familias/" + item.id + "/" + (language === "en" ? "?lang=en" : "");
 const number = (value, language, digits = 2) =>
   new Intl.NumberFormat(language, { maximumFractionDigits: digits }).format(value);
 
@@ -13,26 +14,21 @@ function weight(item, language) {
   return bytes < 1_000_000 ? number(bytes / 1000, language, 0) + " KB" : number(bytes / 1_000_000, language, 1) + " MB";
 }
 
-function previewLink(item, className, label, markup, staticCard) {
-  const attrs = 'class="' + className + '" data-resource="' + item.id + '" aria-label="' + label + '"';
-  return staticCard
-    ? '<a ' + attrs + ' href="' + (item.plan ? plan(item) : image(item)) + '">' + markup + '</a>'
-    : '<button ' + attrs + ' type="button">' + markup + '</button>';
+function previewLink(item, className, label, markup, language) {
+  return '<a class="' + className + '" href="' + ficha(item, language) + '" aria-label="' + label + '">' + markup + '</a>';
 }
 
-export function familyCard(item, language, t, staticCard = false) {
+export function familyCard(item, language, t) {
   const content = item[language];
   const imageClass = item.plan ? ' class="collection-preview furniture-cover"' : item.collection ? ' class="collection-preview"' : "";
   const cover = '<img src="' + image(item) + '" alt="" loading="lazy"' + imageClass + ' ' + previewSize(item) + '>'
     + '<span class="file-tag">.RFA</span>';
-  const action = staticCard
-    ? '<a href="' + file(item) + '" download aria-label="' + t("download") + ' · ' + content.name + '">' + t("free") + '</a>'
-    : '<button type="button" data-resource="' + item.id + '" aria-haspopup="dialog" aria-label="' + t("details") + ' · ' + content.name + '">' + t("details") + '</button>';
+  const action = '<a href="' + ficha(item, language) + '">' + t("details") + '</a>';
   return '<article class="resource">'
-    + '\n  ' + previewLink(item, "resource-visual", content.name, cover, staticCard)
+    + '\n  ' + previewLink(item, "resource-visual", content.name, cover, language)
     + '\n  <div class="resource-body">'
     + '\n    <span class="resource-type">' + t(item.category) + '</span>'
-    + '\n    <h3>' + previewLink(item, "resource-title", content.name, content.name, staticCard) + '</h3>'
+    + '\n    <h3>' + previewLink(item, "resource-title", content.name, content.name, language) + '</h3>'
     + '\n    <p class="resource-desc">' + content.description + '</p>'
     + '\n    <div class="resource-bottom">'
     + '\n      <span>Revit ' + item.version + ' · ' + weight(item, language) + '</span>'
