@@ -1,8 +1,8 @@
 {
   "version": 2,
   "framework": null,
-  "buildCommand": null,
-  "outputDirectory": ".",
+  "buildCommand": "mkdir -p vercel-output && cp migrate-redirect.html vercel-output/migrate-redirect.html",
+  "outputDirectory": "vercel-output",
   "redirects": [
     {
       "source": "/familias/:path*",
