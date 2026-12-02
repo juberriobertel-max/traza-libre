@@ -3,32 +3,37 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": ".",
-  "headers": [
+  "redirects": [
     {
-      "source": "/familias/:file*",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/octet-stream"
-        },
-        {
-          "key": "Content-Disposition",
-          "value": "attachment"
-        }
-      ]
+      "source": "/familias/:path*",
+      "destination": "https://traza-libre.pages.dev/familias/:path*",
+      "permanent": true
     },
     {
-      "source": "/publicidad-marco.html",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "frame-ancestors https://traza-libre.vercel.app"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        }
-      ]
+      "source": "/assets/:path*",
+      "destination": "https://traza-libre.pages.dev/assets/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/:path*",
+      "destination": "https://traza-libre.pages.dev/downloads/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "https://traza-libre.pages.dev/robots.txt",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://traza-libre.pages.dev/sitemap.xml",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!migrate-redirect\\.html$).*)",
+      "destination": "/migrate-redirect.html"
     }
   ]
 }
