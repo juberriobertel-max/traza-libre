@@ -23,6 +23,7 @@ const escaped = value => String(value).replaceAll("&", "&amp;").replaceAll("<", 
 const labelFor = item => categoryLabels[item.category] ?? "Familias Revit";
 const familyUrl = item => "/familias/" + item.id + "/";
 const footer = '<footer class="wrap" style="padding-block:1.5rem"><nav aria-label="Información del sitio"><a href="/acerca/">Acerca de</a> · <a href="/privacidad/">Privacidad</a> · <a href="/terminos/">Términos</a></nav></footer>';
+const tallerReceiver = '<script>(function(){try{var h=location.hash||"";var m=h.match(/(?:^|[#&])tl_migrate=([A-Za-z0-9_-]+)/);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";var bytes=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)});var val=new TextDecoder().decode(bytes);var parsed=JSON.parse(val);if(parsed&&parsed.proposals&&parsed.proposals.length===2&&parsed.review&&parsed.challenge&&localStorage.getItem("traza-libre-taller-v1")===null){localStorage.setItem("traza-libre-taller-v1",val);}var clean=h.replace(/(?:^|[#&])tl_migrate=[A-Za-z0-9_-]+/,"").replace(/^&/,"#");history.replaceState(null,"",location.pathname+location.search+(clean==="#"?"":clean));}catch(e){}})();</script>';
 
 function tags(path, title, description, image) {
   if (!indexable) return '<meta name="robots" content="noindex">';
@@ -74,7 +75,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   const desc = original.match(/name="description" content="([^"]+)"/)?.[1] ?? title;
   const route = name === "index.html" ? "/" : "/" + name.slice(0, -5);
   let content = original.replace(/<link rel="canonical" href="[^"]+">\s*/g, "")
-    .replace("</head>", tags(route, title, desc, "/assets/Traza_Libre_Icono.png") + "</head>")
+    .replace("</head>", tags(route, title, desc, "/assets/Traza_Libre_Icono.png") + tallerReceiver + "</head>")
     .replace("</body>", footer + "</body>");
   if (name === "index.html") {
     content = content.replace("</main>", '<p class="wrap"><a href="/familias/">Ver el índice de todas las fichas Revit</a></p></main>');
