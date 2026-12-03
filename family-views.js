@@ -3,7 +3,13 @@ import { fileSizes } from "./file-sizes.js";
 const image = item => "./assets/" + item.id + ".webp";
 const plan = item => "./assets/" + item.id + "-planta.webp";
 const file = item => "./familias/" + item.file;
-const ficha = (item, language) => "/familias/" + item.id + "/" + (language === "en" ? "?lang=en" : "");
+const previewAds = new URLSearchParams(location.search).get("ads") === "preview";
+const ficha = (item, language) => {
+  const query = new URLSearchParams();
+  if (language === "en") query.set("lang", "en");
+  if (previewAds) query.set("ads", "preview");
+  return "/familias/" + item.id + "/" + (query.size ? "?" + query : "");
+};
 const number = (value, language, digits = 2) =>
   new Intl.NumberFormat(language, { maximumFractionDigits: digits }).format(value);
 

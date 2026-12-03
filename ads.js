@@ -1,41 +1,38 @@
-import { adsEnabled, adUnits } from "./ad-units.js";
+import { adsEnabled, adUnits, socialBarUrl } from "./ad-units.js";
 
 const publisher = "https://traza-libre.pages.dev";
-const adFrame = "./publicidad-marco.html";
+const adFrame = "/publicidad-marco.html";
 const wide = matchMedia("(min-width: 780px)");
 const mobileFits = matchMedia("(min-width: 320px)");
 const detailBannerFits = matchMedia("(min-width: 345px)");
 const isPreview = new URLSearchParams(location.search).get("ads") === "preview";
+const canLoadAds = !isPreview && adsEnabled && location.origin === publisher;
+const activeFrames = new WeakMap();
 
 const copy = {
   es: { ad: "Publicidad", preview: "Vista previa de publicidad" },
   en: { ad: "Advertisement", preview: "Advertisement preview" },
 };
 
-function formatFor(placement) {
+function unitFor(placement) {
   if (placement === "top") {
-    if (wide.matches) return { unit: "desktop", width: 728, height: 90 };
-    if (mobileFits.matches) return { unit: "mobile", width: 320, height: 50 };
-    return null;
+    if (wide.matches) return "desktop";
+    return mobileFits.matches ? "mobile" : null;
   }
-  if (placement === "family") {
-    return detailBannerFits.matches ? { unit: "rectangle", width: 300, height: 250 } : null;
-  }
-  return { unit: "native", width: 980, height: wide.matches ? 220 : 280 };
+  return placement === "family" && detailBannerFits.matches ? "rectangle" : null;
 }
 
 export function updatePlacements(language, root = document) {
   for (const element of root.querySelectorAll("[data-ad-slot]")) {
     const box = element.querySelector("[data-ad-space]");
     const label = element.querySelector("[data-ad-label]");
-    const format = formatFor(element.dataset.adSlot);
-    const markup = !isPreview && adsEnabled && location.origin === publisher && format ? adUnits[format.unit] : "";
-    element.hidden = !format || !(isPreview || markup);
+    const unit = unitFor(element.dataset.adSlot);
+    element.hidden = !unit || !(isPreview || canLoadAds);
     if (element.hidden) {
       box.replaceChildren();
       continue;
     }
-    const { unit, width, height } = format;
+    const { width, height } = adUnits[unit];
     const title = copy[language][isPreview ? "preview" : "ad"];
     label.textContent = title;
     element.setAttribute("aria-label", title);
@@ -43,25 +40,13 @@ export function updatePlacements(language, root = document) {
     box.style.setProperty("--ad-width", width + "px");
     box.style.setProperty("--ad-height", height + "px");
     if (isPreview) {
-      box.textContent = unit === "native" ? "Native Banner · Adsterra" : width + " × " + height + " · Adsterra";
+      box.textContent = width + " × " + height + " · Adsterra";
       continue;
     }
     const current = box.firstElementChild;
     if (current?.dataset.unit === unit) {
       current.title = title;
-      continue;
-    }
-    if (unit === "native") {
-      const parsed = document.createElement("template");
-      parsed.innerHTML = markup;
-      const vendorCode = parsed.content.querySelector("script[src]");
-      const ad = parsed.content.querySelector("div[id]");
-      ad.dataset.unit = unit;
-      const invoke = document.createElement("script");
-      invoke.src = vendorCode.src;
-      invoke.async = true;
-      invoke.dataset.cfasync = "false";
-      box.replaceChildren(ad, invoke);
+      element.hidden = current.hasAttribute("data-unavailable");
       continue;
     }
     const frame = document.createElement("iframe");
@@ -71,9 +56,29 @@ export function updatePlacements(language, root = document) {
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.src = adFrame + "?unit=" + encodeURIComponent(unit);
     box.replaceChildren(frame);
+    activeFrames.set(frame.contentWindow, frame);
   }
 }
+
+export function loadSocialBar() {
+  if (!canLoadAds) return;
+  const script = document.createElement("script");
+  script.src = socialBarUrl;
+  script.async = true;
+  script.dataset.cfasync = "false";
+  document.body.append(script);
+}
+
+window.addEventListener("message", (event) => {
+  if (event.origin !== publisher || event.data !== "traza-libre:ad-unavailable") return;
+  const frame = activeFrames.get(event.source);
+  if (!frame?.isConnected) return;
+  frame.setAttribute("data-unavailable", "");
+  frame.closest("[data-ad-slot]").hidden = true;
+});
 
 for (const layout of [wide, mobileFits, detailBannerFits]) {
   layout.addEventListener("change", () => updatePlacements(document.documentElement.lang));
 }
+
+if (document.querySelector('[data-ad-slot="family"]')) updatePlacements(document.documentElement.lang);

@@ -1,7 +1,7 @@
 import { familyCard, familyDetails } from "./family-views.js";
 import { families } from "./catalogue.js";
 import { fileSizes } from "./file-sizes.js";
-import { updatePlacements } from "./ads.js";
+import { loadSocialBar, updatePlacements } from "./ads.js";
 
 const copy = {
   es: {
@@ -210,3 +210,4 @@ dialog.addEventListener("close", () => {
   if (dialogTrigger?.isConnected) dialogTrigger.focus();
 });
 updateLanguage();
+loadSocialBar();

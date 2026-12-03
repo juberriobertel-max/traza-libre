@@ -19,8 +19,8 @@ Importa el repositorio desde Vercel con el preset **Other**. Incluye `vercel.jso
 
 ## Publicidad
 
-Abre el sitio con `?ads=preview` para ver los espacios sin cargar publicidad. El encabezado del catálogo comparte ubicación entre el banner de 728 × 90 en escritorio y el de 320 × 50 en móvil. El rectángulo de 300 × 250 va después del catálogo y el Native Banner opcional después de Proyectos.
+Abre el sitio con `?ads=preview` para ver los espacios sin cargar publicidad. El catálogo muestra un banner de 728 × 90 en escritorio o de 320 × 50 en móvil. El rectángulo de 300 × 250 va debajo del botón de descarga de cada ficha. La Social Bar se carga en la portada del catálogo.
 
-Los cuatro códigos de Adsterra están en `ad-units.js`. Cada unidad se carga en un iframe propio, con sus opciones de tamaño, y la vista previa siempre usa marcadores sin solicitudes publicitarias. Cuando el alojamiento permita uso comercial, cambia `adsEnabled` a `true` y comprueba que las unidades sirvan creatividades en escritorio y móvil. Hobby se reserva a usos personales no comerciales. [Reglas de uso comercial de Vercel](https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage).
+Los banners se cargan en `publicidad-marco.html`, con un iframe por unidad. El código de la Social Bar y el interruptor `adsEnabled` están en `ad-units.js`. Las solicitudes publicitarias se habilitan en `https://traza-libre.pages.dev`.
 
 Las imágenes de las familias se obtuvieron del modelo 3D de los archivos correspondientes.

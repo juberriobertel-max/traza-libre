@@ -101,7 +101,6 @@ h2{font-size:clamp(3.3rem,5vw,4.85rem);letter-spacing:-.027em}
   border:1px dashed #aeb5a4;border-radius:6px;color:var(--muted);text-align:center;padding:.45rem 0;
   background:repeating-linear-gradient(135deg,#eef0e5 0 10px,#e8ebdf 10px 20px);font-size:.84rem
 }
-.advertising[data-ad-slot="projects"]{width:min(calc(100% - 1.55rem),1250px)}
 .study{display:grid;grid-template-columns:.95fr 1fr;min-height:15.8rem;background:#e6e9d9;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .study-copy{padding:1.9rem;display:grid;align-content:center;justify-items:start;gap:.55rem}
 .study h3{font-size:clamp(2.5rem,4.2vw,4rem)}

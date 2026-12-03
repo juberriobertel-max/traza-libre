@@ -10,21 +10,21 @@
 <script>
 const formats = {
   "desktop": {
-    "key": "3dabb7fe5f3731f4d33597470397f428",
+    "key": "74c693a37e01944ab84192cbdfd5b0c7",
     "format": "iframe",
     "width": 728,
     "height": 90,
     "params": {}
   },
   "mobile": {
-    "key": "b3551fea528c521ef84015b502169791",
+    "key": "af9cae77c478a1bb03d230a99fca65ad",
     "format": "iframe",
     "width": 320,
     "height": 50,
     "params": {}
   },
   "rectangle": {
-    "key": "9db1ca866429077bf28aa090ecf8829c",
+    "key": "d0db88b351cc6baaf8d8a50745425456",
     "format": "iframe",
     "width": 300,
     "height": 250,
@@ -36,7 +36,10 @@ const publisher = "https://traza-libre.pages.dev";
 if (location.origin === publisher && document.referrer && new URL(document.referrer).origin === publisher) {
   if (Object.hasOwn(formats, unit)) {
     window.atOptions = formats[unit];
-    document.write('<script data-cfasync="false" src="https://bauval.org/22/' + window.atOptions.key + '"><' + '/script>');
+    window.addEventListener("error", (event) => {
+      if (event.target.id === "ad-invoke") parent.postMessage("traza-libre:ad-unavailable", publisher);
+    }, true);
+    document.write('<script id="ad-invoke" data-cfasync="false" src="https://bauval.org/22/' + window.atOptions.key + '"><' + '/script>');
   }
 }
 </script>

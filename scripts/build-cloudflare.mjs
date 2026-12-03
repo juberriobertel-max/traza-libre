@@ -101,7 +101,10 @@ for (const item of families) {
   const facts = '<dl class="specs"><div><dt>Versión</dt><dd>Revit ' + item.version + '</dd></div>'
     + '<div><dt>Formato</dt><dd>.RFA</dd></div>' + dimensions
     + '<div><dt>Peso</dt><dd>' + Math.ceil(fileSizes[item.file] / 1024) + ' KiB</dd></div></dl>';
-  const file = '<a class="button" href="' + rfa + '" download>Descargar .RFA</a>';
+  const file = '<a class="button inverse" href="' + rfa + '" download>Descargar .RFA</a>';
+  const advertising = '<aside class="advertising" data-ad-slot="family" hidden>'
+    + '<div class="advertising-label" data-ad-label></div><div class="advertising-space" data-ad-space></div></aside>'
+    + '<script type="module" src="/ads.js"></script>';
   const work = { "@context": "https://schema.org", "@type": "CreativeWork", name, description: item.es.description, inLanguage: "es" };
   if (indexable) Object.assign(work, { url: new URL(familyUrl(item), origin).href, image: new URL(render, origin).href });
   const english = '<details><summary>English details</summary><p>' + escaped(item.en.name) + '</p><p>' + escaped(item.en.description) + '</p><p>'
@@ -109,7 +112,7 @@ for (const item of families) {
   const main = '<article><p class="kicker">' + escaped(labelFor(item)) + '</p><h1>' + escaped(name) + '</h1><p>' + escaped(item.es.description) + '</p>'
     + '<div class="ficha-preview"><figure><img src="' + render + '" alt="' + escaped("Vista 3D de " + name) + '"><figcaption>Vista 3D</figcaption></figure>'
     + (item.plan ? '<figure><img src="' + plan + '" alt="' + escaped("Vista en planta de " + name) + '"><figcaption>Vista en planta</figcaption></figure>' : '')
-    + '</div><h2>Datos de la familia</h2>' + facts + '<p>' + escaped(item.es.detail) + '</p><p>' + file + '</p>'
+    + '</div><h2>Datos de la familia</h2>' + facts + '<p>' + escaped(item.es.detail) + '</p><p>' + file + '</p>' + advertising
     + '<h2>Cómo cargarla en Revit</h2><ol><li>Abre tu proyecto con Revit ' + item.version + ' o una versión posterior compatible.</li>'
     + '<li>En Insertar, elige Cargar familia y selecciona el archivo descargado.</li>'
     + '<li>Coloca la familia o selecciona su tipo en la herramienta correspondiente a su categoría.</li></ol>'
