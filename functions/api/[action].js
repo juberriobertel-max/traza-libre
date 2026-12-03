@@ -63,7 +63,7 @@ async function sendRequestAlert({ topic, dashboard }) {
     const response = await fetch("https://ntfy.sh/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      redirect: "error",
+      redirect: "manual",
       signal: AbortSignal.timeout(5_000),
       body: JSON.stringify({
         topic,
@@ -73,8 +73,8 @@ async function sendRequestAlert({ topic, dashboard }) {
       }),
     });
     if (!response.ok) console.warn("Request notification rejected:", response.status);
-  } catch {
-    console.warn("Request notification service unavailable.");
+  } catch (error) {
+    console.warn("Request notification service unavailable:", error?.name ?? "unknown error");
   }
 }
 
