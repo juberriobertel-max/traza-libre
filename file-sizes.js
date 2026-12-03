@@ -1,4 +1,7 @@
+import { essentialFileSizes } from "./familias-esenciales.js";
+
 export const fileSizes = {
+  ...essentialFileSizes,
   "Traza_Libre_Andador_Parametrico_2026.rfa": 573440,
   "Traza_Libre_Calle_Curva_2026.rfa": 516096,
   "Traza_Libre_Calle_Recta_2026.rfa": 483328,

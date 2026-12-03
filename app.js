@@ -46,10 +46,10 @@ const articles = {
 
 const query = new URLSearchParams(location.search);
 const language = document.documentElement.lang === "en" || query.get("lang") === "en" ? "en" : "es";
-const collectionCategory = new Map([["exterior", "outdoor"], ["fachadas", "curtain"], ["vivienda", "residential"], ["lineales", "linear"]]);
+const collectionCategory = new Map([["exterior", "outdoor"], ["fachadas", "curtain"], ["vivienda", "residential"], ["lineales", "linear"], ["esenciales", "essentials"]]);
 let category = "all";
 let dialogTrigger = null;
-const categories = ["all", "linear", "residential", "curtain", "outdoor", "urban", "seating", "tables", "storage", "reading", "dividers", "play", "indoor", "furniture", "shade", "landscape"];
+const categories = ["all", "essentials", "doors", "windows", "bath", "casework", "stairs", "railings", "access", "appliances", "lighting", "enclosures", "parking", "energy", "hvac", "vegetation", "entourage", "linear", "residential", "curtain", "outdoor", "urban", "seating", "tables", "storage", "reading", "dividers", "play", "indoor", "furniture", "shade", "landscape"];
 const requestedCategory = query.get("categoria");
 category = categories.includes(requestedCategory) ? requestedCategory : collectionCategory.get(query.get("coleccion")) ?? "all";
 const catalogUrl = language === "en" ? "/en/families/" : "/familias/";
@@ -75,6 +75,7 @@ function renderGrid() {
   const visible = families.filter((item) => {
     const description = `${item.es.name} ${item.en.name} ${t(item.category)} ${item.version} ${item.keywords} ${item[language].description}`;
     const inCategory = category === "outdoor" ? item.collection === "patios-y-parques"
+      : category === "essentials" ? item.collection === "familias-esenciales"
       : category === "linear" ? item.collection === "lineales"
       : category === "all" || item.category === category;
     return inCategory && tokens.every((token) => normalize(description).includes(token));

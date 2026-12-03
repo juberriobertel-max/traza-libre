@@ -1,4 +1,5 @@
 import { copy } from "../site-copy.js";
+import { essentialFamilies } from "../familias-esenciales.js";
 
 export const e = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 export const home = lang => lang === "en" ? "/en/" : "/";
@@ -10,8 +11,13 @@ export const rss = lang => lang === "en" ? "/en/updates.xml" : "/novedades.xml";
 export const pair = path => ({ es: path("es"), en: path("en") });
 const featured = ["cintas", "umbral", "pc-oleaje", "vivienda-cama-doble"];
 const parametric = ["calle-parametrica-curva", "andador-parametrico", "vivienda-comedor", "vivienda-sofa-chaise"];
-const chips = ["seating", "tables", "curtain", "play", "urban", "residential", "linear"];
+const chips = ["essentials", "doors", "windows", "bath", "lighting", "seating", "tables", "curtain", "play", "urban", "residential", "linear"];
 const collections = [
+  {
+    es: ["familias-esenciales", "Familias esenciales para Revit", "Puertas, ventanas, sanitarios, mobiliario, iluminación y elementos urbanos para proyectos de uso cotidiano."],
+    en: ["essential-revit-families", "Essential Revit families", "Doors, windows, plumbing fixtures, furniture, lighting and street elements for everyday projects."],
+    ids: essentialFamilies.map(item => item.id),
+  },
   {
     es: ["patio-escolar", "Familias para un patio escolar", "Juegos, recorridos cubiertos, bancos y jardineras para el anteproyecto de un patio escolar."],
     en: ["school-courtyard", "Families for a school courtyard", "Play equipment, sheltered routes, benches and planters for a school courtyard concept."],

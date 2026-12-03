@@ -129,7 +129,7 @@ for (const item of families) {
     const numbers = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
     const facts = [["Revit", item.version], [t.format, ".RFA"], [english ? "File size" : "Peso", Math.ceil(fileSizes[item.file] / 1024) + " KiB"]];
     if (item.dimensions?.length) facts.push([english ? "Dimensions" : "Dimensiones", item.dimensions.map(n => numbers.format(n)).join(" × ") + " m"]);
-    const parameters = [[english ? "Types" : "Tipos", item.types], ...(editorial[item.id]?.[lang] ?? [[t.controls, text.detail]])];
+    const parameters = [[english ? "Types" : "Tipos", item.types], ...(item.specs?.[lang] ?? editorial[item.id]?.[lang] ?? [[t.controls, text.detail]])];
     const data = indexable ? '<script type="application/ld+json">' + JSON.stringify({
       "@context": "https://schema.org", "@type": ["Product", "CreativeWork"],
       name: text.name, description: text.description, inLanguage: lang, url: new URL(paths[lang], origin).href,
@@ -147,7 +147,9 @@ for (const item of families) {
       + e(text.description) + '</p><p class="family-license"><a href="/terminos/#licencia">' + e(t.license) + '</a></p>'
       + '<div class="ficha-preview">' + preview + '</div><div class="ficha-actions"><a class="button inverse" href="' + rfa + '" data-download-family="'
       + item.id + '" download>' + (english ? "Download .RFA" : "Descargar .RFA") + '</a><span data-download-count hidden data-singular="' + e(t.count)
-      + '" data-plural="' + e(t.counts) + '"></span><a href="' + guide(lang) + '">' + e(t.load) + '</a></div>' + advertising
+      + '" data-plural="' + e(t.counts) + '"></span><a href="' + guide(lang) + '">' + e(t.load) + '</a>' + (item.collection === "familias-esenciales"
+      ? '<a href="/downloads/Texturas_Familias_Esenciales.zip" download>' + (english ? "Download render textures" : "Descargar texturas de render") + '</a>' : '')
+      + '</div>' + advertising
       + '<h2>' + e(t.facts) + '</h2><dl class="specs">' + facts.map(([label, value]) => '<div><dt>' + e(label) + '</dt><dd>' + e(value) + '</dd></div>').join("") + '</dl>'
       + '<h2>' + e(t.tech) + '</h2><table class="family-data"><tbody>' + parameters.filter(([, value]) => value).map(([label, value]) =>
         '<tr><th scope="row">' + e(label) + '</th><td>' + e(value) + '</td></tr>',
