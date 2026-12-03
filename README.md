@@ -4,7 +4,7 @@ Biblioteca bilingüe de familias gratuitas para Revit 2026 y recursos para estud
 
 ## Vista previa
 
-Sirve esta carpeta mediante un servidor HTTP estático, por ejemplo `python -m http.server 8080`, y abre `http://localhost:8080`. El sitio no requiere un paso de compilación ni dependencias de npm.
+Ejecuta `npm run build` y sirve `pages-output/` mediante un servidor HTTP. El despliegue de Cloudflare Pages usa `TRAZA_ORIGIN=https://traza-libre.pages.dev` y la rama `cloudflare-pages`.
 
 ## Añadir una familia
 
@@ -24,3 +24,21 @@ Abre el sitio con `?ads=preview` para ver los espacios sin cargar publicidad. El
 Los banners se cargan en `publicidad-marco.html`, con un iframe por unidad. El código de la Social Bar y el interruptor `adsEnabled` están en `ad-units.js`. Las solicitudes publicitarias se habilitan en `https://traza-libre.pages.dev`.
 
 Las imágenes de las familias se obtuvieron del modelo 3D de los archivos correspondientes.
+
+## Demanda y novedades
+
+Vincula una base de D1 como `TRAZA_DB` en Cloudflare Pages y aplica `scripts/traza-schema.sql`. Las descargas cuentan clics en los enlaces .RFA. La portada prioriza los últimos 30 días. Consulta las solicitudes desde la tabla privada `family_requests`.
+
+Para la siguiente tanda de familias, cruza solicitudes por versión con las carencias del buscador. 70/20/10 es un reparto orientativo. La primera tanda puede consistir en las tres familias con más demanda verificada.
+
+```sql
+SELECT term, COUNT(*) AS total
+FROM events
+WHERE event = 'search' AND zero_results = 1 AND category = 'all'
+  AND created_at >= datetime('now', '-28 days')
+GROUP BY term ORDER BY total DESC LIMIT 25;
+```
+
+Para futuras familias registra `addedOn` en formato `AAAA-MM-DD`. Las imágenes verificadas `-planta.webp`, `-alzado.webp` y `-detalle.webp` se incorporan automáticamente. Registra las revisiones de cada archivo en `updatedOn`.
+
+Los visitantes pueden seguir `/novedades.xml` por RSS. Configura el secreto `BUTTONDOWN_API_KEY` para activar la suscripción confirmada. En el proveedor, elige el resumen semanal del RSS para enviar cuando haya familias nuevas.

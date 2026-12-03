@@ -3,57 +3,8 @@ import { families } from "./catalogue.js";
 import { fileSizes } from "./file-sizes.js";
 import { loadSocialBar, updatePlacements } from "./ads.js";
 
-const copy = {
-  es: {
-    title: "Traza Libre — Familias Revit gratuitas", skip: "Saltar al contenido",
-    navWorkshop: "Taller", navFamilies: "Familias Revit", navProjects: "Proyectos", navGuides: "Guías",
-    heroTag: "Biblioteca BIM gratuita", heroTitle: "Recursos para", heroAccent: "diseñar mejor.",
-    heroText: "Descarga familias Revit y explora recursos de arquitectura para tus entregas, estudios y proyectos profesionales.",
-    explore: "Explorar familias", featured: "Familia destacada", featureName: "Circuito Ronda Rosa",
-    catalogueTag: "Catálogo de descarga", catalogueText: "Archivos .RFA gratuitos, listos para cargar en tu modelo.",
-    searchLabel: "Buscar familias", searchPlaceholder: "Buscar una familia…", sortLabel: "Orden",
-    sortFeatured: "Destacadas", sortAZ: "Nombre A–Z", sortLight: "Menor tamaño",
-    all: "Todas", curtain: "Muros cortina", outdoor: "Patios y parques", urban: "Mobiliario urbano", seating: "Asientos", tables: "Mesas", storage: "Almacenamiento", reading: "Lectura", dividers: "Divisores", play: "Juegos", indoor: "Ludotecas", furniture: "Mobiliario", shade: "Sombra", landscape: "Paisajismo",
-    residential: "Vivienda", modelView: "Vista 3D", planView: "Vista en planta",
-    furnitureKitTitle: "Mobiliario paramétrico de vivienda", furnitureKitText: "Cinco familias de Revit 2026 con texturas y vistas en planta y 3D.",
-    furnitureKitDownload: "Descargar ZIP con texturas",
-    linear: "Lineales", linearTitle: "Familias lineales y paramétricas", linearText: "Calles, recorridos y módulos ajustables para Revit 2026.", linearOpen: "Ver las 13 familias",
-    furnitureCollection: "Mobiliario de vivienda", viewFurnitureCollection: "Ver las 5 familias",
-    one: "familia", many: "familias", free: "Descargar", details: "Ver ficha", download: "Descargar .RFA", close: "Cerrar",
-    version: "Versión", size: "Peso", dimensions: "Dimensiones", count: "Tipos", empty: "No encontramos familias para esa búsqueda.",
-    projectTag: "Estudios de diseño", projectIntro: "Ideas de implantación que puedes adaptar a tu contexto.",
-    studyType: "Anteproyecto conceptual", studyTitle: "Un patio escolar para explorar",
-    studyText: "Cómo organizar juego, recorridos y sombra en un patio escolar con el conjunto Cintas.", studyOpen: "Ver estudio",
-    guideTag: "Recursos de estudio", tutorialLink: "Crea tus propias familias Revit", tutorialLinkText: "Cuatro ejercicios de modelado, parámetros, materiales y muros cortina.", guideLoad: "Cargar una familia en Revit", guideLoadText: "Desde el archivo .RFA hasta el modelo.",
-    guideTypes: "Usar los tipos del juego Cintas", guideTypesText: "Tamaños, materiales y representación en planta.",
-    footerText: "Recursos BIM para estudiantes y profesionales de arquitectura.",
-  },
-  en: {
-    title: "Traza Libre — Free Revit families", skip: "Skip to content",
-    navWorkshop: "Workshop", navFamilies: "Revit families", navProjects: "Projects", navGuides: "Guides",
-    heroTag: "Free BIM library", heroTitle: "Resources for", heroAccent: "better design.",
-    heroText: "Download Revit families and explore architecture resources for your studio, coursework and professional projects.",
-    explore: "Browse families", featured: "Featured family", featureName: "Ronda Rosa Play Circuit",
-    catalogueTag: "Downloads", catalogueText: "Free .RFA files ready to load into your model.",
-    searchLabel: "Search families", searchPlaceholder: "Search for a family…", sortLabel: "Sort",
-    sortFeatured: "Featured", sortAZ: "Name A–Z", sortLight: "Smallest file",
-    all: "All", curtain: "Curtain walls", outdoor: "Playgrounds and parks", urban: "Street furniture", seating: "Seating", tables: "Tables", storage: "Storage", reading: "Reading", dividers: "Dividers", play: "Play", indoor: "Playrooms", furniture: "Furniture", shade: "Shade", landscape: "Landscape",
-    residential: "Residential", modelView: "3D view", planView: "Floor plan",
-    furnitureKitTitle: "Parametric residential furniture", furnitureKitText: "Five Revit 2026 families with textures, floor plans and 3D views.",
-    furnitureKitDownload: "Download ZIP with textures",
-    linear: "Line-based", linearTitle: "Line-based and parametric families", linearText: "Streets, walkways and adjustable modules for Revit 2026.", linearOpen: "View all 13 families",
-    furnitureCollection: "Residential furniture", viewFurnitureCollection: "View all 5 families",
-    one: "family", many: "families", free: "Download", details: "View details", download: "Download .RFA", close: "Close",
-    version: "Version", size: "File size", dimensions: "Dimensions", count: "Types", empty: "No families match your search.",
-    projectTag: "Design studies", projectIntro: "Site planning ideas to adapt to your own context.",
-    studyType: "Concept design", studyTitle: "A school courtyard for exploration",
-    studyText: "Arrange play, circulation and shade in a school courtyard featuring Cintas.", studyOpen: "View study",
-    guideTag: "Learning resources", tutorialLink: "Create your own Revit families", tutorialLinkText: "Four exercises on modeling, parameters, materials and curtain walls.", guideLoad: "Load a family into Revit", guideLoadText: "From the .RFA file to your model.",
-    guideTypes: "Use the Cintas family types", guideTypesText: "Sizes, materials and floor plan graphics.",
-    footerText: "BIM resources for architecture students and professionals.",
-  },
-};
-
+import { copy } from "./site-copy.js";
+import { track, downloadStats } from "./engagement.js";
 const articles = {
   study: {
     es: [
@@ -94,17 +45,20 @@ const articles = {
 };
 
 const query = new URLSearchParams(location.search);
-let language = query.get("lang") === "en" ? "en" : "es";
+const language = document.documentElement.lang === "en" || query.get("lang") === "en" ? "en" : "es";
 const collectionCategory = new Map([["exterior", "outdoor"], ["fachadas", "curtain"], ["vivienda", "residential"], ["lineales", "linear"]]);
-let category = collectionCategory.get(query.get("coleccion")) ?? "all";
+let category = "all";
 let dialogTrigger = null;
 const categories = ["all", "linear", "residential", "curtain", "outdoor", "urban", "seating", "tables", "storage", "reading", "dividers", "play", "indoor", "furniture", "shade", "landscape"];
+const requestedCategory = query.get("categoria");
+category = categories.includes(requestedCategory) ? requestedCategory : collectionCategory.get(query.get("coleccion")) ?? "all";
+const catalogUrl = language === "en" ? "/en/families/" : "/familias/";
 const search = document.getElementById("family-search");
 const sorter = document.getElementById("sort");
 const grid = document.getElementById("resource-grid");
 const dialog = document.getElementById("detail");
 const dialogBody = document.getElementById("dialog-body");
-const close = dialog.querySelector(".dialog-close");
+const close = dialog?.querySelector(".dialog-close");
 const t = (key) => copy[language][key];
 const normalize = (value) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 const familyById = (id) => families.find((item) => item.id === id);
@@ -115,6 +69,7 @@ function renderFilters() {
   `).join("");
 }
 
+let visibleCount = 0;
 function renderGrid() {
   const tokens = normalize(search.value).split(/\s+/).filter(Boolean);
   const visible = families.filter((item) => {
@@ -127,31 +82,16 @@ function renderGrid() {
   if (sorter.value === "az") visible.sort((a, b) => a[language].name.localeCompare(b[language].name, language));
   if (sorter.value === "light") visible.sort((a, b) => fileSizes[a.file] - fileSizes[b.file]);
   const count = visible.length;
+  visibleCount = count;
   document.getElementById("result-count").textContent = count + " " + t(count === 1 ? "one" : "many");
-  grid.innerHTML = visible.map(item => familyCard(item, language, t)).join("") || `<p class="empty">${t("empty")}</p>`;
-}
-
-function updateLanguage() {
-  document.documentElement.lang = language;
-  document.title = t("title");
-  document.querySelectorAll("[data-copy]").forEach((node) => { node.textContent = t(node.dataset.copy); });
-  document.querySelectorAll("[data-language]").forEach((button) => {
-    button.setAttribute("aria-pressed", button.dataset.language === language);
-  });
-  document.getElementById("menu").setAttribute("aria-label", language === "es" ? "Principal" : "Main navigation");
-  document.getElementById("categories").setAttribute("aria-label", language === "es" ? "Categorías" : "Categories");
-  document.getElementById("hero-img").alt = language === "es" ? "Vista axonométrica del Circuito Ronda Rosa" : "Axonometric view of the Ronda Rosa Play Circuit";
-  search.placeholder = t("searchPlaceholder");
-  document.querySelector("[data-tutorial-link]").href = language === "en" ? "./tutoriales-en.html" : "./tutoriales.html";
-  close.setAttribute("aria-label", t("close"));
-  renderFilters();
-  renderGrid();
-  updatePlacements(language);
+  grid.innerHTML = visible.map(item => familyCard(item, language, t)).join("");
+  document.getElementById("empty-results").hidden = count > 0;
 }
 
 function openFamily(item, triggeredBy) {
   if (!item) return;
   dialogTrigger = triggeredBy;
+  track("family_view", { family: item.id });
   dialogBody.innerHTML = familyDetails(item, language, t);
   dialog.showModal();
   updatePlacements(language, dialogBody);
@@ -168,46 +108,108 @@ function openArticle(key, triggeredBy) {
     <div class="dialog-content">
       <p class="kicker section-kicker">${t(role)}</p><h2 id="dialog-title">${t(title)}</h2>
       ${articles[key][language].map((p) => `<p>${p}</p>`).join("")}
-      ${key === "study" ? `<a class="button outline" href="#familias" data-close>${t("navFamilies")}</a>` : ""}
+      ${key === "study" ? `<a class="button outline" href="${catalogUrl}" data-close>${t("navFamilies")}</a>` : ""}
     </div>`;
   dialog.showModal();
   close.focus();
 }
 
 document.addEventListener("click", (event) => {
-  const languageButton = event.target.closest("[data-language]");
   const filterButton = event.target.closest("[data-category]");
   const resourceButton = event.target.closest("[data-resource]");
   const articleButton = event.target.closest("[data-article]");
-  if (languageButton) {
-    language = languageButton.dataset.language;
-    const url = new URL(location.href);
-    if (language === "en") url.searchParams.set("lang", "en");
-    else url.searchParams.delete("lang");
-    history.replaceState(null, "", url);
-    updateLanguage();
-  } else if (filterButton) {
+  if (grid && filterButton && category !== filterButton.dataset.category) {
     category = filterButton.dataset.category;
     renderFilters();
     document.querySelector(`[data-category="${category}"]`).focus();
     renderGrid();
-  } else if (resourceButton) {
+    const url = new URL(location.href);
+    url.searchParams.delete("coleccion");
+    if (category === "all") url.searchParams.delete("categoria");
+    else url.searchParams.set("categoria", category);
+    history.replaceState(null, "", url);
+    track("filter", { category, sort: sorter.value });
+  } else if (dialog && resourceButton) {
     openFamily(familyById(resourceButton.dataset.resource), resourceButton);
-  } else if (articleButton) {
+  } else if (dialog && articleButton) {
     openArticle(articleButton.dataset.article, articleButton);
-  } else if (event.target.closest("[data-close]")) {
+  } else if (dialog && event.target.closest("[data-close]")) {
     dialogTrigger = null;
     dialog.close();
   }
 });
-search.addEventListener("input", renderGrid);
-sorter.addEventListener("change", renderGrid);
-close.addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
-dialog.addEventListener("close", () => {
+
+if (grid) {
+  let timer;
+  let last = "";
+  function recordSearch() {
+    const term = search.value.trim().replace(/\s+/gu, " ");
+    if (!term) last = "";
+    const key = JSON.stringify([normalize(term), category, visibleCount]);
+    if (term.length < 2 || key === last) return;
+    last = key;
+    track("search", { term, category, zero: visibleCount === 0 });
+  }
+  renderFilters();
+  renderGrid();
+  search.addEventListener("input", () => {
+    renderGrid();
+    clearTimeout(timer);
+    timer = setTimeout(recordSearch, 650);
+  });
+  search.addEventListener("blur", recordSearch);
+  search.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      clearTimeout(timer);
+      recordSearch();
+    }
+  });
+  sorter.addEventListener("change", () => {
+    renderGrid();
+    track("filter", { category, sort: sorter.value });
+  });
+}
+close?.addEventListener("click", () => dialog.close());
+dialog?.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+dialog?.addEventListener("close", () => {
   if (dialog.open) return;
   dialogBody.replaceChildren();
   if (dialogTrigger?.isConnected) dialogTrigger.focus();
 });
-updateLanguage();
-loadSocialBar();
+
+const popular = document.querySelector("[data-popular-families]");
+if (popular) {
+  downloadStats().then(data => {
+    const ranked = (data?.popular ?? []).map(familyById).filter(Boolean);
+    if (!ranked.length) return;
+    popular.querySelector("h2").textContent = popular.dataset.title;
+    popular.querySelector("p").textContent = popular.dataset.note;
+    const cards = ranked.map(item => {
+      const link = document.createElement("a");
+      link.href = catalogUrl + item.id + "/";
+      link.className = "discovery-card";
+      const image = document.createElement("img");
+      image.src = "/assets/" + item.id + ".webp";
+      image.alt = "";
+      image.loading = "lazy";
+      const label = document.createElement("span");
+      label.textContent = item[language].name;
+      link.append(image, label);
+      return link;
+    });
+    popular.querySelector(".discovery-cards").replaceChildren(...cards);
+  });
+}
+if (document.body.hasAttribute("data-home")) {
+  if (query.has("lang") || collectionCategory.has(query.get("coleccion"))) {
+    const filtered = collectionCategory.has(query.get("coleccion"));
+    const path = filtered ? catalogUrl : language === "en" ? "/en/" : "/";
+    const target = new URL(path, location.origin);
+    if (filtered) target.searchParams.set("categoria", category);
+    if (query.get("ads") === "preview") target.searchParams.set("ads", "preview");
+    if (!filtered) target.hash = location.hash;
+    location.replace(target);
+  }
+  loadSocialBar();
+}
+updatePlacements(language);

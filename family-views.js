@@ -1,14 +1,13 @@
 import { fileSizes } from "./file-sizes.js";
 
-const image = item => "./assets/" + item.id + ".webp";
-const plan = item => "./assets/" + item.id + "-planta.webp";
-const file = item => "./familias/" + item.file;
+const image = item => "/assets/" + item.id + ".webp";
+const plan = item => "/assets/" + item.id + "-planta.webp";
+const file = item => "/familias/" + encodeURIComponent(item.file);
 const previewAds = new URLSearchParams(location.search).get("ads") === "preview";
 const ficha = (item, language) => {
   const query = new URLSearchParams();
-  if (language === "en") query.set("lang", "en");
   if (previewAds) query.set("ads", "preview");
-  return "/familias/" + item.id + "/" + (query.size ? "?" + query : "");
+  return (language === "en" ? "/en/families/" : "/familias/") + item.id + "/" + (query.size ? "?" + query : "");
 };
 const number = (value, language, digits = 2) =>
   new Intl.NumberFormat(language, { maximumFractionDigits: digits }).format(value);
@@ -66,7 +65,7 @@ export function familyDetails(item, language, t) {
     + '</dl>'
     + '</div>'
     + '<div class="family-actions">'
-    + '<div class="family-download"><a class="button inverse" href="' + file(item) + '" download>' + t("download") + '</a></div>'
+    + '<div class="family-download"><a class="button inverse" href="' + file(item) + '" data-download-family="' + item.id + '" download>' + t("download") + '</a></div>'
     + '<aside class="advertising" data-ad-slot="family" hidden>'
     + '<div class="advertising-label" data-ad-label></div>'
     + '<div class="advertising-space" data-ad-space></div>'

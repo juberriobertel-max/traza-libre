@@ -1,0 +1,8 @@
+{
+  "name": "traza-libre",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-cloudflare.mjs"
+  }
+}
