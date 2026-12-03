@@ -42,3 +42,7 @@ GROUP BY term ORDER BY total DESC LIMIT 25;
 Para futuras familias registra `addedOn` en formato `AAAA-MM-DD`. Las imágenes verificadas `-planta.webp`, `-alzado.webp` y `-detalle.webp` se incorporan automáticamente. Registra las revisiones de cada archivo en `updatedOn`.
 
 Los visitantes pueden seguir `/novedades.xml` por RSS. Configura el secreto `BUTTONDOWN_API_KEY` para activar la suscripción confirmada. En el proveedor, elige el resumen semanal del RSS para enviar cuando haya familias nuevas.
+
+## Avisos de «Pide una familia»
+
+Para activar los avisos en producción, define el secreto `REQUEST_NTFY_CONFIG` en Cloudflare Pages. Usa un JSON con `topic` (un nombre aleatorio para el canal de ntfy) y `dashboard` (el enlace HTTPS a la vista privada de solicitudes en Cloudflare). El formulario registra la solicitud en D1 antes de enviar un aviso genérico. Si ntfy falla, la solicitud queda guardada. El aviso incluye el enlace al panel y omite lo que escribió el visitante.

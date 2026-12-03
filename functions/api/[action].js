@@ -45,12 +45,45 @@ function fields(data, language) {
   return [event, language, "", category, "", term, Number(data.zero)];
 }
 
-export async function onRequest({ request, env, params }) {
+function requestAlert(config) {
+  if (!config) return null;
+  try {
+    const { topic, dashboard } = JSON.parse(config);
+    if (!/^[A-Za-z0-9_-]{24,64}$/.test(topic) || typeof topic !== "string") return null;
+    const parsed = new URL(dashboard);
+    if (parsed.origin !== "https://dash.cloudflare.com" || parsed.username || parsed.password) return null;
+    return { topic, dashboard: parsed.href };
+  } catch {
+    return null;
+  }
+}
+
+async function sendRequestAlert({ topic, dashboard }) {
+  try {
+    const response = await fetch("https://ntfy.sh/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      redirect: "error",
+      signal: AbortSignal.timeout(5_000),
+      body: JSON.stringify({
+        topic,
+        title: "Traza Libre",
+        message: "Llegó una nueva solicitud de familia Revit.",
+        click: dashboard,
+      }),
+    });
+    if (!response.ok) console.warn("Request notification rejected:", response.status);
+  } catch {
+    console.warn("Request notification service unavailable.");
+  }
+}
+
+export async function onRequest({ request, env, params, waitUntil }) {
   const { action } = params;
   if (!actions.has(action)) return reply({ error: "not_found" }, 404);
   try {
     if (request.method === "GET" && action === "features") {
-      return reply({ requests: Boolean(env.TRAZA_DB), newsletter: Boolean(env.BUTTONDOWN_API_KEY) });
+      return reply({ requests: Boolean(env.TRAZA_DB), newsletter: Boolean(env.BUTTONDOWN_API_KEY), requestAlerts: Boolean(env.TRAZA_DB && requestAlert(env.REQUEST_NTFY_CONFIG)) });
     }
     if (request.method === "GET" && action === "stats") {
       if (!env.TRAZA_DB) return reply({ error: "unavailable" }, 503);
@@ -84,6 +117,8 @@ export async function onRequest({ request, env, params }) {
       const description = clean(data.description, 400);
       if (description.length < 5 || hasContactDetails(description) || !["any", "2024", "2025", "2026", "2027"].includes(data.version)) return reply({ error: "invalid" }, 400);
       await env.TRAZA_DB.prepare("INSERT INTO family_requests (description, version, locale) VALUES (?, ?, ?)").bind(description, data.version, language).run();
+      const alert = requestAlert(env.REQUEST_NTFY_CONFIG);
+      if (alert) waitUntil(sendRequestAlert(alert));
       return reply({ ok: true }, 202);
     }
     const values = fields(data, language);
