@@ -81,7 +81,8 @@ const card = (item, lang) => '<a class="discovery-card" href="' + family(item, l
 const list = (items, renderer) => '<ul class="collection-list">' + items.map(item => '<li>' + renderer(item) + '</li>').join("") + '</ul>';
 export function collectionLinks(item, lang) {
   const applicable = item ? collections.filter(collection => collection.ids.includes(item.id)) : collections;
-  return list(applicable.length ? applicable : collections, collection => '<a href="' + collectionPath(collection, lang) + '">' + e(collection[lang][1]) + '</a>');
+  const links = list(applicable.length ? applicable : collections, collection => '<a href="' + collectionPath(collection, lang) + '">' + e(collection[lang][1]) + '</a>');
+  return item ? links : links.replace("</ul>", '<li><a href="/mockups/">' + (lang === "es" ? "Maquetas y mobiliario" : "Furniture and scene mockups") + '</a></li></ul>');
 }
 
 function translate(source, lang) {

@@ -7,6 +7,7 @@ const output = join(root, "pages-output");
 
 import { families } from "../catalogue.js";
 import { fileSizes } from "../file-sizes.js";
+import { mockupPages } from "./mockup-pages.mjs";
 import { auxiliaryPages, catalog, catalogBody, collectionLinks, e, family, feed, guide, home, languageLinks, makeHome, pair, requestPage, rss, words } from "./catalogue-pages.mjs";
 
 const origin = new URL(process.env.TRAZA_ORIGIN ?? "https://traza-libre.pages.dev");
@@ -36,16 +37,17 @@ function tags(path, title, desc, image, paths, lastmod) {
     + '<meta property="og:image" content="' + e(new URL(image, origin).href) + '">';
 }
 
-function document(path, title, description, content, { lang = "es", paths, image = "/assets/Traza_Libre_Icono.png", lastmod = release, index = true } = {}) {
+function document(path, title, description, content, { lang = "es", paths, image = "/assets/Traza_Libre_Icono.png", lastmod = release, index = true, stylesheet } = {}) {
   const legacyLang = lang === "es" && paths ? '<script>(function(){const q=new URLSearchParams(location.search);if(q.get("lang")==="en"){q.delete("lang");location.replace('
     + JSON.stringify(paths.en) + '+(q.size?"?"+q:"")+location.hash)}})()</script>' : "";
   return '<!doctype html><html lang="' + lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<title>' + e(title) + ' | Traza Libre</title><meta name="description" content="' + e(description) + '">'
     + '<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/fichas.css"><link rel="icon" href="/assets/Traza_Libre_Icono.png">'
+    + (stylesheet ? '<link rel="stylesheet" href="' + e(stylesheet) + '">' : "")
     + (index ? tags(path, title, description, image, paths, lastmod) : '<meta name="robots" content="noindex">') + legacyLang
     + '<script type="module" src="/engagement.js"></script></head><body><header class="ficha-nav"><a href="' + home(lang)
     + '"><img src="/assets/Traza_Libre_Logo_Web.png" width="168" height="39" alt="Traza Libre"></a><nav><a href="' + catalog(lang) + '">'
-    + e(lang === "es" ? "Familias Revit" : "Revit families") + '</a><a href="' + requestPage(lang) + '">' + e(words[lang].request) + '</a></nav>'
+    + e(lang === "es" ? "Familias Revit" : "Revit families") + '</a><a href="/mockups/">' + (lang === "es" ? "Maquetas" : "Mockups") + '</a><a href="' + requestPage(lang) + '">' + e(words[lang].request) + '</a></nav>'
     + (paths ? languageLinks(lang, paths) : '') + '</header><main class="ficha-main">' + content + '</main>' + footer(lang) + '</body></html>';
 }
 
@@ -183,6 +185,11 @@ for (const [slug, title, body] of [
   ["terminos", "Términos de uso", '<h2 id="licencia">Licencia de las familias Traza Libre</h2><p>Puedes descargar, modificar e incorporar las familias de Traza Libre en proyectos personales y comerciales. Los recursos de terceros conservan las licencias que acompañan a sus archivos.</p><p>Revisa la compatibilidad, las medidas y el nivel de detalle de cada archivo antes de usarlo.</p>'],
 ]) {
   await save(slug + "/index.html", document("/" + slug + "/", title, title + " en Traza Libre.", "<h1>" + e(title) + "</h1>" + body));
+}
+for (const mockup of await mockupPages(root)) {
+  await save(pageFile(mockup.route), document(mockup.route, mockup.title, mockup.description, mockup.content, {
+    image: mockup.image, lastmod: "2026-12-04", stylesheet: mockup.stylesheet,
+  }));
 }
 await save("404.html", document("/404", "Página no encontrada", "Página no encontrada", '<h1>Página no encontrada</h1><p><a href="/familias/">Explorar las familias Revit</a></p>', { index: false }));
 await save("_headers", "/*.rfa\n  Content-Type: application/octet-stream\n  Content-Disposition: attachment\n/*.zip\n  Content-Disposition: attachment\n/*.xml\n  Content-Type: application/xml; charset=utf-8\n");
