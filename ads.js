@@ -81,4 +81,4 @@ for (const layout of [wide, mobileFits, detailBannerFits]) {
   layout.addEventListener("change", () => updatePlacements(document.documentElement.lang));
 }
 
-if (document.querySelector('[data-ad-slot="family"]')) updatePlacements(document.documentElement.lang);
+updatePlacements(document.documentElement.lang);

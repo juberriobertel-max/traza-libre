@@ -25,6 +25,11 @@ const fileLink = slug => downloadBase + "tl-" + slug + ".rfa";
 const sectionLink = group => home + "#piezas?grupo=" + group;
 const titleForGroup = group => groups[group][0];
 
+function adSlot(placement) {
+  return '<aside class="advertising" data-ad-slot="' + placement + '" hidden><div class="advertising-label" data-ad-label></div>' +
+    '<div class="advertising-space" data-ad-space></div></aside>';
+}
+
 function marks(item, palette) {
   return '<ul class="mockup-materials" aria-label="Materiales">' + item.materials.map(name => (
     '<li><span aria-hidden="true" style="background:#' + palette[name] + '"></span>' + e(name) + '</li>'
@@ -76,7 +81,7 @@ function gallery(data) {
     '<p>Abre las vistas 3D del navegador de proyectos para recorrer los montajes en Revit 2026.</p></div><div class="mockup-actions">' +
     projects.map(p => '<a class="mockup-button" href="' + downloadBase + p.file + '" download>' + e(p.label) + ' · ZIP</a>').join("") +
     '</div></section>' : "";
-  return '<div class="mockup-content">' + primary + shortcuts + scenes + models + packages + '</div>' +
+  return '<div class="mockup-content">' + primary + adSlot("top") + shortcuts + scenes + models + packages + '</div>' +
     '<script type="module" src="/mockups.js"></script>';
 }
 
@@ -98,7 +103,7 @@ function familyBody(item, data, reverse) {
     '</dd></div><div><dt>Archivo</dt><dd>Revit 2026 · RFA</dd></div><div><dt>Parámetros</dt><dd>Acabados por tipo</dd></div></dl>' +
     marks(item, palette) + '<div class="mockup-actions"><a class="mockup-button" href="' + fileLink(item.id) +
     '" data-download-family="tl-' + item.id + '" download>Descargar .RFA <span aria-hidden="true">↓</span></a>' +
-    '<a class="mockup-link" href="/guia/cargar-familias/">Cómo cargarla</a></div></div>';
+    '<a class="mockup-link" href="/guia/cargar-familias/">Cómo cargarla</a></div>' + adSlot("family") + '</div>';
   return '<div class="mockup-content">' + crumb(item.name) + '<div class="mockup-details">' + views + info + '</div>' +
     (scenes.length ? '<section class="mockup-section"><div class="mockup-section-header"><h2>En estas maquetas</h2></div><div class="mockup-scene-grid">' +
       scenes.map(scene => sceneCard(scene, new Set(scene.items).size)).join("") + '</div></section>' : "") +
@@ -115,7 +120,7 @@ function sceneBody(scene, data) {
     '<section class="mockup-context"><div><p class="mockup-label">' + e(titleForGroup(scene.group)) + ' · Maqueta</p><h1>' + e(scene.title) +
     '</h1><p>' + e(scene.desc) + '</p>' + (project ? '<a class="mockup-link" href="' + downloadBase + project.file + '" download>Descargar proyecto de muestra ↓</a>' : "") +
     '</div><a href="' + imageBase + scene.id + '.webp" aria-label="Ampliar la maqueta de ' + e(scene.title) + '">' +
-    artwork(scene.id, "Maqueta de " + scene.title, 'width="1360" height="940" fetchpriority="high"') + '</a></section>' +
+    artwork(scene.id, "Maqueta de " + scene.title, 'width="1360" height="940" fetchpriority="high"') + '</a></section>' + adSlot("top") +
     '<section class="mockup-section"><div class="mockup-section-header"><h2>Piezas de esta maqueta</h2></div><div class="mockup-grid">' +
     items.map(pieceCard).join("") + '</div></section></div>';
 }
@@ -127,7 +132,8 @@ export async function mockupPages(root) {
   const ids = new Set(data.pieces.map(item => item.id));
   if (ids.size !== data.pieces.length) throw new Error("Hay familias duplicadas en las maquetas");
   const page = (route, title, description, content, image) => ({
-    route, title, description, content, image: imageBase + image + ".webp", stylesheet: "/mockups.css",
+    route, title, description, content: content + '<script type="module" src="/ads.js"></script>',
+    image: imageBase + image + ".webp", stylesheet: "/mockups.css",
   });
   const pages = [page(home, title, description, gallery(data), data.layouts[0].id)];
   for (const item of data.pieces) {

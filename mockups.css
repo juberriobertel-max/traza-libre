@@ -89,6 +89,7 @@
   .mockup-details-info { grid-row:1; }
 }
 @media(max-width:400px) {
+  .mockup-content > .advertising[data-ad-slot="top"] { width:min(100vw,320px); margin-inline:calc((100% - min(100vw,320px)) / 2); }
   .mockup-scene-grid { grid-template-columns:1fr; }
   .mockup-groups { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .mockup-piece a>div { padding:10px; }
