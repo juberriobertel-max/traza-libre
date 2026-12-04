@@ -1,7 +1,7 @@
 export const copy = {
   es: {
     title: "Traza Libre — Familias Revit gratuitas", skip: "Saltar al contenido",
-    navWorkshop: "Taller", navFamilies: "Familias Revit", navProjects: "Proyectos", navGuides: "Guías",
+    navWorkshop: "Taller", navFamilies: "Familias Revit", navProjects: "Proyectos", navMockups: "Maquetas", navGuides: "Guías",
     heroTag: "Biblioteca BIM gratuita", heroTitle: "Familias Revit", heroAccent: "listas para tu proyecto.",
     heroText: "Consulta medidas, compatibilidad y parámetros antes de descargar el archivo .RFA.",
     explore: "Explora 100+ familias gratis", featured: "Familia destacada", featureName: "Circuito Ronda Rosa",
@@ -25,7 +25,7 @@ export const copy = {
   },
   en: {
     title: "Traza Libre — Free Revit families", skip: "Skip to content",
-    navWorkshop: "Workshop", navFamilies: "Revit families", navProjects: "Projects", navGuides: "Guides",
+    navWorkshop: "Workshop", navFamilies: "Revit families", navProjects: "Projects", navMockups: "Mockups", navGuides: "Guides",
     heroTag: "Free BIM library", heroTitle: "Revit families", heroAccent: "ready for your project.",
     heroText: "Check dimensions, compatibility and parameters before downloading the .RFA file.",
     explore: "Explore 100+ free families", featured: "Featured family", featureName: "Ronda Rosa Play Circuit",

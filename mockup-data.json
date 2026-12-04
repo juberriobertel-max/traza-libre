@@ -1,0 +1,1660 @@
+{
+  "pieces": [
+    {
+      "id": "sofa-borgona",
+      "name": "Sofá modular Borgoña",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Sofá de canales anchos con chaise y cojines azul bruma y mantequilla.",
+      "dimensions": [
+        2687,
+        1423,
+        791
+      ],
+      "materials": [
+        "Vino",
+        "Mantequilla",
+        "Azul Bruma",
+        "Boucle"
+      ],
+      "reverse": true
+    },
+    {
+      "id": "butaca-bruma",
+      "name": "Butaca Bruma",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Tapizado azul con respaldo envolvente de gajos y base baja.",
+      "dimensions": [
+        899,
+        867,
+        832
+      ],
+      "materials": [
+        "Nogal",
+        "Azul Bruma"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "mesa-mantequilla",
+      "name": "Mesa Mantequilla",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Sobre ovalado lacado y tres apoyos redondos.",
+      "dimensions": [
+        1280,
+        1050,
+        414
+      ],
+      "materials": [
+        "Mantequilla"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "espejo-ondeado",
+      "name": "Espejo Ondeado",
+      "group": "interior",
+      "kind": "generic",
+      "description": "Marco de nogal ondulado para muro o apoyo sobre piso.",
+      "dimensions": [
+        733,
+        82,
+        1746
+      ],
+      "materials": [
+        "Nuez",
+        "Espejo"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "colgante-lila",
+      "name": "Colgante Lila",
+      "group": "interior",
+      "kind": "lighting",
+      "description": "Pantalla estriada en lila con difusor inferior.",
+      "dimensions": [
+        487,
+        487,
+        885
+      ],
+      "materials": [
+        "Lila",
+        "Opal",
+        "Laton"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "aparador-borgona",
+      "name": "Librero Borgoña",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Nicho alto en arco, repisas abiertas y dos puertas inferiores.",
+      "dimensions": [
+        1132,
+        405,
+        2086
+      ],
+      "materials": [
+        "Vino",
+        "Laton"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "mesa-lateral-bruma",
+      "name": "Mesa lateral Bruma",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Mesa torneada de un pedestal en azul bruma.",
+      "dimensions": [
+        464,
+        464,
+        451
+      ],
+      "materials": [
+        "Azul Bruma"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "sofa-canela",
+      "name": "Sofá Canela",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Cuatro módulos de asiento, brazos redondeados y cojines en oliva y crudo.",
+      "dimensions": [
+        2687,
+        910,
+        791
+      ],
+      "materials": [
+        "Canela",
+        "Oliva",
+        "Boucle"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "mesa-guijarro",
+      "name": "Mesa Guijarro",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Tablero orgánico de nogal con tres patas esféricas.",
+      "dimensions": [
+        1310,
+        870,
+        397
+      ],
+      "materials": [
+        "Nuez"
+      ],
+      "reverse": true
+    },
+    {
+      "id": "butaca-oliva",
+      "name": "Butaca Oliva",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Asiento bajo de respaldo curvo y peana en nogal.",
+      "dimensions": [
+        899,
+        867,
+        832
+      ],
+      "materials": [
+        "Nogal",
+        "Oliva"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "puf-oliva",
+      "name": "Puf Oliva",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Puf circular con tapizado oliva y zócalo torneado.",
+      "dimensions": [
+        642,
+        642,
+        427
+      ],
+      "materials": [
+        "Nogal",
+        "Oliva"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "colgante-onda",
+      "name": "Colgante Onda",
+      "group": "interior",
+      "kind": "lighting",
+      "description": "Pantalla de madera ondulada con difusor marfil.",
+      "dimensions": [
+        869,
+        849,
+        883
+      ],
+      "materials": [
+        "Nuez",
+        "Opal",
+        "Acero"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "sofa-musgo",
+      "name": "Sofá Musgo",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Sofá curvo con respaldo acanalado y tapizado verde.",
+      "dimensions": [
+        2122,
+        1007,
+        791
+      ],
+      "materials": [
+        "Musgo"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "butaca-bucle",
+      "name": "Butaca Bucle",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Butaca envolvente tapizada en crudo con base baja oculta.",
+      "dimensions": [
+        899,
+        867,
+        832
+      ],
+      "materials": [
+        "Boucle"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "puf-canal",
+      "name": "Puf Canal",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Asiento rectangular de costillas blandas en terracota.",
+      "dimensions": [
+        704,
+        558,
+        423
+      ],
+      "materials": [
+        "Terracota",
+        "Pino"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "colgante-ambar",
+      "name": "Colgante Ámbar",
+      "group": "interior",
+      "kind": "lighting",
+      "description": "Cúpula traslúcida ámbar y difusor opal.",
+      "dimensions": [
+        534,
+        534,
+        902
+      ],
+      "materials": [
+        "Opal",
+        "Ambar",
+        "Laton",
+        "Acero"
+      ],
+      "reverse": true
+    },
+    {
+      "id": "librero-arco-nogal",
+      "name": "Librero Arco Nogal",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Estantería arqueada con frentes inferiores de listones.",
+      "dimensions": [
+        1302,
+        405,
+        2086
+      ],
+      "materials": [
+        "Nuez",
+        "Laton",
+        "Pino"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "sofa-patchwork",
+      "name": "Sofá Patchwork",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Módulos azul, jade, rosa y amarillo, con chaise integrada.",
+      "dimensions": [
+        2687,
+        1293,
+        791
+      ],
+      "materials": [
+        "Azul Real",
+        "Verde Jade",
+        "Rosa",
+        "Mantequilla",
+        "Boucle"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "mesa-tablones",
+      "name": "Mesa Tablones",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Mesa de comedor en madera con tapa de cuatro tablones y travesaño inferior.",
+      "dimensions": [
+        2100,
+        920,
+        768
+      ],
+      "materials": [
+        "Pino"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "mesa-baja-loft",
+      "name": "Mesa baja Loft",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Sobre de madera con esquina suave y soporte de acero.",
+      "dimensions": [
+        1360,
+        692,
+        410
+      ],
+      "materials": [
+        "Acero",
+        "Pino"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "mesa-comedor-sierra",
+      "name": "Mesa Sierra",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Comedor largo de dos pedestales acanalados y tablero de madera clara.",
+      "dimensions": [
+        3220,
+        1090,
+        777
+      ],
+      "materials": [
+        "Nuez",
+        "Pino"
+      ],
+      "reverse": true
+    },
+    {
+      "id": "silla-sierra",
+      "name": "Silla Sierra",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Silla de comedor con respaldo envolvente y patas de nogal.",
+      "dimensions": [
+        639,
+        580,
+        861
+      ],
+      "materials": [
+        "Nogal",
+        "Boucle"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "colgante-hoja",
+      "name": "Colgante Hoja",
+      "group": "interior",
+      "kind": "lighting",
+      "description": "Difusor blanco curvado suspendido de dos varillas de latón.",
+      "dimensions": [
+        819,
+        392,
+        610
+      ],
+      "materials": [
+        "Opal",
+        "Laton"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "cama-terracota",
+      "name": "Cama Terracota",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Cama baja con cabecero tapizado, colcha y almohadas modeladas.",
+      "dimensions": [
+        1779,
+        2240,
+        973
+      ],
+      "materials": [
+        "Terracota",
+        "Boucle",
+        "Marfil",
+        "Mantequilla",
+        "Canela",
+        "Nogal"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "puf-limon",
+      "name": "Puf Limón",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Puf redondo amarillo con estrías radiales.",
+      "dimensions": [
+        679,
+        679,
+        427
+      ],
+      "materials": [
+        "Nogal",
+        "Mantequilla"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "banca-arcoiris",
+      "name": "Banca Arcoíris",
+      "group": "infantil",
+      "kind": "furniture",
+      "description": "Seis módulos bajos y cojines para un rincón infantil de lectura.",
+      "dimensions": [
+        5250,
+        2081,
+        618
+      ],
+      "materials": [
+        "Mantequilla",
+        "Azul Bruma",
+        "Turquesa",
+        "Verde Jade",
+        "Naranja"
+      ],
+      "reverse": true
+    },
+    {
+      "id": "nichos-lectura",
+      "name": "Nichos de lectura",
+      "group": "infantil",
+      "kind": "furniture",
+      "description": "Cuatro marcos elípticos con repisas y libros en dos colores.",
+      "dimensions": [
+        1944,
+        243,
+        1865
+      ],
+      "materials": [
+        "Naranja",
+        "Mantequilla",
+        "Nuez",
+        "Marfil",
+        "Acero",
+        "Turquesa"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "puf-bosque",
+      "name": "Puf Bosque",
+      "group": "infantil",
+      "kind": "furniture",
+      "description": "Asiento bajo de esquinas suaves en turquesa.",
+      "dimensions": [
+        642,
+        642,
+        427
+      ],
+      "materials": [
+        "Nogal",
+        "Turquesa"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "mesa-menuda",
+      "name": "Mesa Menuda",
+      "group": "infantil",
+      "kind": "furniture",
+      "description": "Mesa infantil con canto curvo y patas abiertas de madera.",
+      "dimensions": [
+        1175,
+        753,
+        553
+      ],
+      "materials": [
+        "Pino",
+        "Mantequilla"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "nube-luz",
+      "name": "Nube de luz",
+      "group": "infantil",
+      "kind": "lighting",
+      "description": "Plafón ondulado lavanda con cuatro globos suspendidos.",
+      "dimensions": [
+        1373,
+        998,
+        912
+      ],
+      "materials": [
+        "Lavanda",
+        "Laton",
+        "Opal"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "silla-menuda",
+      "name": "Silla Menuda",
+      "group": "infantil",
+      "kind": "furniture",
+      "description": "Silla infantil con respaldo curvo en menta.",
+      "dimensions": [
+        391,
+        374,
+        616
+      ],
+      "materials": [
+        "Pino",
+        "Menta"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "butaca-ensamble",
+      "name": "Butaca Ensamble",
+      "group": "concepto",
+      "kind": "furniture",
+      "description": "Bastidor de nogal, asiento menta y respaldo independiente.",
+      "dimensions": [
+        798,
+        769,
+        772
+      ],
+      "materials": [
+        "Nogal",
+        "Menta"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "mecedora-vuelta",
+      "name": "Mecedora Vuelta",
+      "group": "concepto",
+      "kind": "furniture",
+      "description": "Dos aros cromados envuelven el cuerpo amarillo.",
+      "dimensions": [
+        742,
+        848,
+        536
+      ],
+      "materials": [
+        "Cromo",
+        "Mantequilla"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "butaca-pliegue",
+      "name": "Butaca Pliegue",
+      "group": "concepto",
+      "kind": "furniture",
+      "description": "Lámina de madera curvada y reposapiés bajo tapizado.",
+      "dimensions": [
+        663,
+        1053,
+        536
+      ],
+      "materials": [
+        "Pino",
+        "Gris",
+        "Nogal"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "butaca-doblez",
+      "name": "Butaca Doblez",
+      "group": "concepto",
+      "kind": "furniture",
+      "description": "Base mineral y asiento de chapa azul plegada.",
+      "dimensions": [
+        739,
+        724,
+        706
+      ],
+      "materials": [
+        "Gris",
+        "Azul Bruma",
+        "Acero"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "butaca-glaseada",
+      "name": "Butaca Glaseada",
+      "group": "concepto",
+      "kind": "furniture",
+      "description": "Asiento circular con tapizado rosa, perforación central y apoyos blandos.",
+      "dimensions": [
+        760,
+        746,
+        488
+      ],
+      "materials": [
+        "Pino",
+        "Fresa"
+      ],
+      "reverse": true
+    },
+    {
+      "id": "butaca-franja",
+      "name": "Butaca Franja",
+      "group": "concepto",
+      "kind": "furniture",
+      "description": "Base gris de aspecto mineral y respaldo naranja con bandas diagonales.",
+      "dimensions": [
+        802,
+        700,
+        722
+      ],
+      "materials": [
+        "Gris",
+        "Naranja",
+        "Mantequilla"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "asiento-invernadero",
+      "name": "Asiento Invernadero",
+      "group": "concepto",
+      "kind": "furniture",
+      "description": "Bastidor oscuro y caja traslúcida con follaje geométrico integrado.",
+      "dimensions": [
+        776,
+        686,
+        706
+      ],
+      "materials": [
+        "Nogal",
+        "Acero",
+        "Vidrio",
+        "Bosque",
+        "Hoja"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "banca-huerto",
+      "name": "Banca Huerto",
+      "group": "concepto",
+      "kind": "furniture",
+      "description": "Asiento de terracota con maceteros y vegetación modelada.",
+      "dimensions": [
+        957,
+        808,
+        795
+      ],
+      "materials": [
+        "Arcilla",
+        "Terracota",
+        "Tierra",
+        "Bosque",
+        "Hoja"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "butaca-abrazo",
+      "name": "Butaca Abrazo",
+      "group": "concepto",
+      "kind": "furniture",
+      "description": "Cuerpo de fieltro envolvente con botones y patas de latón.",
+      "dimensions": [
+        911,
+        708,
+        724
+      ],
+      "materials": [
+        "Laton",
+        "Gris",
+        "Boucle"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "butaca-vitrina",
+      "name": "Butaca Vitrina",
+      "group": "concepto",
+      "kind": "furniture",
+      "description": "Asiento curvado en una estructura expositiva de acero y vidrio.",
+      "dimensions": [
+        846,
+        769,
+        776
+      ],
+      "materials": [
+        "Acero",
+        "Vidrio",
+        "Pino",
+        "Mantequilla"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "mecedora-rubi",
+      "name": "Mecedora Rubí",
+      "group": "concepto",
+      "kind": "furniture",
+      "description": "Cuerpo rojo envolvente, cojín crudo y patines de latón.",
+      "dimensions": [
+        999,
+        1009,
+        658
+      ],
+      "materials": [
+        "Rojo",
+        "Boucle",
+        "Laton"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "sofa-cal",
+      "name": "Sofá Cal",
+      "group": "interior",
+      "kind": "furniture",
+      "description": "Base blanca redondeada con tres cojines color canela.",
+      "dimensions": [
+        2266,
+        926,
+        778
+      ],
+      "materials": [
+        "Marfil",
+        "Canela"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "aro-luz",
+      "name": "Aro de luz",
+      "group": "infantil",
+      "kind": "lighting",
+      "description": "Plafón circular de segmentos turquesa con cinco globos colgantes.",
+      "dimensions": [
+        1176,
+        1189,
+        890
+      ],
+      "materials": [
+        "Turquesa",
+        "Acero",
+        "Opal"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "porticos-prisma",
+      "name": "Pórticos Prisma",
+      "group": "urbano",
+      "kind": "generic",
+      "description": "Tres aros peatonales escalonados con paños de color traslúcido.",
+      "dimensions": [
+        4602,
+        2127,
+        3221
+      ],
+      "materials": [
+        "Acero",
+        "Mandarina",
+        "Cian",
+        "Jade",
+        "Rubor",
+        "Agua"
+      ],
+      "reverse": true
+    },
+    {
+      "id": "tunel-espectro",
+      "name": "Túnel Espectro",
+      "group": "urbano",
+      "kind": "generic",
+      "description": "Túnel ondulante de anillos de color para maquetas conceptuales de juego.",
+      "dimensions": [
+        5562,
+        2130,
+        2916
+      ],
+      "materials": [
+        "Naranja",
+        "Mantequilla",
+        "Turquesa",
+        "Uva",
+        "Rubor",
+        "Agua",
+        "Opal",
+        "Acero"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "marquesina-prisma",
+      "name": "Marquesina Prisma",
+      "group": "urbano",
+      "kind": "generic",
+      "description": "Cubierta traslúcida y paneles cromáticos para una parada peatonal.",
+      "dimensions": [
+        4370,
+        1668,
+        2836
+      ],
+      "materials": [
+        "Acero",
+        "Agua",
+        "Mandarina",
+        "Jade",
+        "Rubor",
+        "Cian",
+        "Vidrio"
+      ],
+      "reverse": true
+    },
+    {
+      "id": "banca-parada",
+      "name": "Banca Parada",
+      "group": "urbano",
+      "kind": "furniture",
+      "description": "Asiento y respaldo ventilados con soportes de acero.",
+      "dimensions": [
+        1695,
+        498,
+        845
+      ],
+      "materials": [
+        "Acero",
+        "Nuez"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "panel-mosaico",
+      "name": "Panel Mosaico",
+      "group": "urbano",
+      "kind": "generic",
+      "description": "Celosía de color con composición circular inspirada en el vitral.",
+      "dimensions": [
+        1123,
+        77,
+        2030
+      ],
+      "materials": [
+        "Acero",
+        "Agua",
+        "Mandarina",
+        "Jade",
+        "Rubor",
+        "Cian",
+        "Vidrio"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "jardinera-brote",
+      "name": "Jardinera Brote",
+      "group": "urbano",
+      "kind": "generic",
+      "description": "Macetero de arcilla con tierra y follaje modelados.",
+      "dimensions": [
+        844,
+        841,
+        941
+      ],
+      "materials": [
+        "Arcilla",
+        "Tierra",
+        "Bosque",
+        "Hoja"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "quiosco-contenedor",
+      "name": "Quiosco Contenedor",
+      "group": "urbano",
+      "kind": "generic",
+      "description": "Módulo de feria acanalado con apertura de atención y mostrador.",
+      "dimensions": [
+        3965,
+        2459,
+        2547
+      ],
+      "materials": [
+        "Acero",
+        "Turquesa",
+        "Pino",
+        "Nuez"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "quiosco-madera",
+      "name": "Quiosco Madera",
+      "group": "urbano",
+      "kind": "generic",
+      "description": "Punto de venta abierto con frontón a dos aguas y mostrador.",
+      "dimensions": [
+        3139,
+        2772,
+        3157
+      ],
+      "materials": [
+        "Nogal",
+        "Pino",
+        "Marfil",
+        "Nuez"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "sombrilla-sol",
+      "name": "Sombrilla Sol",
+      "group": "urbano",
+      "kind": "generic",
+      "description": "Cubierta radial amarilla con columna central y nervaduras visibles.",
+      "dimensions": [
+        2652,
+        2652,
+        2719
+      ],
+      "materials": [
+        "Acero",
+        "Mantequilla",
+        "Citrico"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "escenario-cancha",
+      "name": "Escenario Cancha",
+      "group": "urbano",
+      "kind": "generic",
+      "description": "Tarima ovalada con grada, fondo de exhibición y podio.",
+      "dimensions": [
+        3920,
+        2852,
+        2637
+      ],
+      "materials": [
+        "Uva",
+        "Dorado",
+        "Medianoche",
+        "Opal",
+        "Nogal"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "canasta-evento",
+      "name": "Canasta Evento",
+      "group": "urbano",
+      "kind": "generic",
+      "description": "Módulo de exhibición con aro, tablero y red modelada.",
+      "dimensions": [
+        1020,
+        844,
+        2582
+      ],
+      "materials": [
+        "Uva",
+        "Dorado",
+        "Marfil",
+        "Naranja"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "mesa-plaza",
+      "name": "Mesa Plaza",
+      "group": "urbano",
+      "kind": "furniture",
+      "description": "Mesa exterior circular con pedestal y sobre turquesa.",
+      "dimensions": [
+        777,
+        777,
+        722
+      ],
+      "materials": [
+        "Acero",
+        "Pino",
+        "Turquesa"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "pergola-ritmo",
+      "name": "Pérgola Ritmo",
+      "group": "sombra",
+      "kind": "generic",
+      "description": "Cuatro postes, travesaños y cubierta abierta de listones.",
+      "dimensions": [
+        4278,
+        3300,
+        2593
+      ],
+      "materials": [
+        "Nuez"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "pergola-radial",
+      "name": "Pérgola Radial",
+      "group": "sombra",
+      "kind": "generic",
+      "description": "Cubierta circular de nervaduras con óculo central abierto.",
+      "dimensions": [
+        4142,
+        4142,
+        2578
+      ],
+      "materials": [
+        "Pino"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "pergola-arco",
+      "name": "Pérgola Arco",
+      "group": "sombra",
+      "kind": "generic",
+      "description": "Sucesión de cinco costillas curvas y listones longitudinales.",
+      "dimensions": [
+        4367,
+        2967,
+        2733
+      ],
+      "materials": [
+        "Nuez"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "pergola-onda",
+      "name": "Pérgola Onda",
+      "group": "sombra",
+      "kind": "generic",
+      "description": "Cubierta de listones ondulados sobre cuatro soportes inclinados.",
+      "dimensions": [
+        4016,
+        2876,
+        3072
+      ],
+      "materials": [
+        "Nuez"
+      ],
+      "reverse": true
+    },
+    {
+      "id": "pergola-tensada",
+      "name": "Pérgola Tensada",
+      "group": "sombra",
+      "kind": "generic",
+      "description": "Paño ligero de doble curvatura con apoyos de madera.",
+      "dimensions": [
+        4260,
+        2876,
+        3062
+      ],
+      "materials": [
+        "Nuez",
+        "Marfil"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "pergola-voladizo",
+      "name": "Pérgola Voladizo",
+      "group": "sombra",
+      "kind": "generic",
+      "description": "Marquesina de dos apoyos posteriores y cubierta de listones.",
+      "dimensions": [
+        3533,
+        2300,
+        2695
+      ],
+      "materials": [
+        "Nuez"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "pergola-cristal",
+      "name": "Pérgola Cristal",
+      "group": "sombra",
+      "kind": "generic",
+      "description": "Pórtico de madera con paños traslúcidos de cubierta.",
+      "dimensions": [
+        4220,
+        3210,
+        2629
+      ],
+      "materials": [
+        "Nuez",
+        "Vidrio"
+      ],
+      "reverse": false
+    },
+    {
+      "id": "pergola-celosia",
+      "name": "Pérgola Celosía",
+      "group": "sombra",
+      "kind": "generic",
+      "description": "Cubierta de listones y dos celosías laterales de madera.",
+      "dimensions": [
+        4251,
+        3310,
+        2598
+      ],
+      "materials": [
+        "Pino"
+      ],
+      "reverse": false
+    }
+  ],
+  "layouts": [
+    {
+      "id": "sala-pastel",
+      "title": "Sala pastel",
+      "desc": "Borgoña, amarillo mantequilla y azul bruma.",
+      "group": "interior",
+      "wall": "#ede3cf",
+      "floor": "#b49268",
+      "rug": "#7eabc6",
+      "pattern": "checks",
+      "size": [
+        6200,
+        5400
+      ],
+      "camera": [
+        0.88,
+        -1.51,
+        0.75
+      ],
+      "items": [
+        "sofa-borgona",
+        "butaca-bruma",
+        "mesa-mantequilla",
+        "colgante-lila",
+        "espejo-ondeado",
+        "aparador-borgona",
+        "mesa-lateral-bruma",
+        "puf-limon"
+      ]
+    },
+    {
+      "id": "sala-oliva",
+      "title": "Sala oliva",
+      "desc": "Nogal torneado, fibras en crudo y tapizados cálidos.",
+      "group": "interior",
+      "wall": "#818060",
+      "floor": "#a07a56",
+      "rug": "#c6b989",
+      "pattern": "ripple",
+      "size": [
+        6100,
+        4900
+      ],
+      "camera": [
+        0.98,
+        -1.45,
+        0.72
+      ],
+      "items": [
+        "sofa-canela",
+        "butaca-oliva",
+        "mesa-guijarro",
+        "puf-oliva",
+        "colgante-onda",
+        "librero-arco-nogal",
+        "jardinera-brote",
+        "espejo-ondeado"
+      ]
+    },
+    {
+      "id": "sala-ambar",
+      "title": "Sala ámbar",
+      "desc": "Terciopelo musgo, terracota, buclé y vidrio de color.",
+      "group": "interior",
+      "wall": "#bca07a",
+      "floor": "#aa8661",
+      "rug": "#c9b599",
+      "pattern": "checks",
+      "size": [
+        5300,
+        4400
+      ],
+      "camera": [
+        0.66,
+        -1.55,
+        0.66
+      ],
+      "items": [
+        "sofa-musgo",
+        "butaca-bucle",
+        "puf-canal",
+        "colgante-ambar",
+        "colgante-ambar",
+        "librero-arco-nogal",
+        "mesa-guijarro",
+        "jardinera-brote"
+      ]
+    },
+    {
+      "id": "loft-patchwork",
+      "title": "Loft Patchwork",
+      "desc": "Asientos multicolor, madera vista y una mesa de tablones.",
+      "group": "interior",
+      "wall": "#ede4d0",
+      "floor": "#b9905e",
+      "rug": "#895c52",
+      "pattern": "rug",
+      "size": [
+        6500,
+        5500
+      ],
+      "camera": [
+        0.95,
+        -1.49,
+        1.26
+      ],
+      "items": [
+        "sofa-patchwork",
+        "mesa-baja-loft",
+        "mesa-tablones",
+        "silla-sierra",
+        "silla-sierra",
+        "silla-sierra",
+        "silla-sierra",
+        "silla-sierra",
+        "silla-sierra",
+        "librero-arco-nogal",
+        "jardinera-brote"
+      ]
+    },
+    {
+      "id": "comedor-sierra",
+      "title": "Comedor Sierra",
+      "desc": "Madera clara, respaldos tapizados y lámparas con forma de hoja.",
+      "group": "interior",
+      "wall": "#dbbd97",
+      "floor": "#b6a08c",
+      "rug": "#d6c4aa",
+      "pattern": "plain",
+      "size": [
+        6460,
+        4600
+      ],
+      "camera": [
+        0.92,
+        -1.54,
+        0.82
+      ],
+      "items": [
+        "mesa-comedor-sierra",
+        "silla-sierra",
+        "silla-sierra",
+        "silla-sierra",
+        "silla-sierra",
+        "silla-sierra",
+        "silla-sierra",
+        "silla-sierra",
+        "silla-sierra",
+        "colgante-hoja",
+        "colgante-hoja",
+        "colgante-hoja",
+        "jardinera-brote",
+        "jardinera-brote"
+      ]
+    },
+    {
+      "id": "altillo-terracota",
+      "title": "Altillo terracota",
+      "desc": "Cama baja, tonos de tierra y un sofá de base blanca.",
+      "group": "interior",
+      "wall": "#bb6b3a",
+      "floor": "#b39a77",
+      "rug": "#8c523e",
+      "pattern": "rug",
+      "size": [
+        5660,
+        4800
+      ],
+      "camera": [
+        0.89,
+        -1.48,
+        0.95
+      ],
+      "items": [
+        "cama-terracota",
+        "sofa-cal",
+        "mesa-baja-loft",
+        "colgante-ambar",
+        "puf-canal",
+        "jardinera-brote"
+      ]
+    },
+    {
+      "id": "rincon-lectura",
+      "title": "Rincón de lectura",
+      "desc": "Nichos, asiento en arco y pufs alrededor de una alfombra cromática.",
+      "group": "infantil",
+      "wall": "#dedec3",
+      "floor": "#c8a982",
+      "rug": "#62c0c6",
+      "pattern": "rainbow",
+      "size": [
+        6400,
+        5550
+      ],
+      "camera": [
+        0.92,
+        -1.48,
+        1.18
+      ],
+      "items": [
+        "banca-arcoiris",
+        "nichos-lectura",
+        "nube-luz",
+        "puf-bosque",
+        "puf-bosque",
+        "puf-limon",
+        "mesa-menuda",
+        "silla-menuda",
+        "silla-menuda",
+        "aro-luz",
+        "jardinera-brote"
+      ]
+    },
+    {
+      "id": "galeria-de-asientos",
+      "title": "Galería de asientos",
+      "desc": "Once ideas de asiento sobre pedestales de exposición.",
+      "group": "concepto",
+      "wall": "#c9ae96",
+      "floor": "#c1aba1",
+      "rug": "#c1aba1",
+      "pattern": "plinths",
+      "size": [
+        4380,
+        4000
+      ],
+      "camera": [
+        0.48,
+        -1.7,
+        1.38
+      ],
+      "items": [
+        "butaca-ensamble",
+        "mecedora-vuelta",
+        "butaca-pliegue",
+        "butaca-doblez",
+        "butaca-glaseada",
+        "butaca-franja",
+        "asiento-invernadero",
+        "banca-huerto",
+        "butaca-abrazo",
+        "butaca-vitrina",
+        "mecedora-rubi"
+      ]
+    },
+    {
+      "id": "paseo-prisma",
+      "title": "Paseo Prisma",
+      "desc": "Pórticos translúcidos, vitrales y un punto de espera.",
+      "group": "urbano",
+      "wall": "#b1b0a7",
+      "floor": "#c8ae93",
+      "rug": "#cdb8a0",
+      "pattern": "paving",
+      "size": [
+        12600,
+        9550
+      ],
+      "camera": [
+        0.74,
+        -1.56,
+        1.26
+      ],
+      "items": [
+        "porticos-prisma",
+        "marquesina-prisma",
+        "banca-parada",
+        "banca-parada",
+        "panel-mosaico",
+        "panel-mosaico",
+        "jardinera-brote",
+        "jardinera-brote",
+        "jardinera-brote"
+      ]
+    },
+    {
+      "id": "parque-espectro",
+      "title": "Parque Espectro",
+      "desc": "Un túnel ondulante y franjas de color para una maqueta nocturna.",
+      "group": "urbano",
+      "wall": "#313657",
+      "floor": "#3a3c50",
+      "rug": "#47475b",
+      "pattern": "paving",
+      "size": [
+        10500,
+        7100
+      ],
+      "camera": [
+        0.92,
+        -1.46,
+        1.01
+      ],
+      "night": true,
+      "items": [
+        "tunel-espectro",
+        "porticos-prisma",
+        "banca-parada",
+        "jardinera-brote",
+        "jardinera-brote"
+      ]
+    },
+    {
+      "id": "feria-cromatica",
+      "title": "Feria cromática",
+      "desc": "Quioscos, mobiliario y un punto de encuentro inspirado en una cancha.",
+      "group": "urbano",
+      "wall": "#b5a8b0",
+      "floor": "#bfa7c5",
+      "rug": "#a092b7",
+      "pattern": "court",
+      "size": [
+        11500,
+        10000
+      ],
+      "camera": [
+        0.86,
+        -1.52,
+        1.26
+      ],
+      "items": [
+        "escenario-cancha",
+        "quiosco-contenedor",
+        "quiosco-madera",
+        "canasta-evento",
+        "sombrilla-sol",
+        "mesa-plaza",
+        "mesa-plaza",
+        "banca-parada",
+        "jardinera-brote",
+        "jardinera-brote",
+        "sombrilla-sol"
+      ]
+    },
+    {
+      "id": "jardin-de-sombra",
+      "title": "Jardín de sombra",
+      "desc": "Pérgolas de madera, bancos y jardineras en una maqueta de exterior.",
+      "group": "sombra",
+      "wall": "#b8b5a0",
+      "floor": "#b3a28a",
+      "rug": "#9b9f70",
+      "pattern": "park",
+      "size": [
+        12500,
+        10400
+      ],
+      "camera": [
+        0.88,
+        -1.55,
+        1.4
+      ],
+      "items": [
+        "pergola-onda",
+        "pergola-radial",
+        "pergola-tensada",
+        "pergola-arco",
+        "banca-parada",
+        "banca-parada",
+        "mesa-plaza",
+        "jardinera-brote",
+        "jardinera-brote",
+        "jardinera-brote",
+        "jardinera-brote",
+        "jardinera-brote"
+      ]
+    }
+  ],
+  "palette": {
+    "Vino": "753944",
+    "Azul Bruma": "7398bc",
+    "Mantequilla": "e9bd58",
+    "Lila": "8983bd",
+    "Nuez": "805438",
+    "Nogal": "573823",
+    "Oliva": "757442",
+    "Musgo": "526532",
+    "Canela": "975838",
+    "Boucle": "e5d4b5",
+    "Terracota": "b7572c",
+    "Ambar": "e38a22",
+    "Opal": "fff2d0",
+    "Rosa": "d790a3",
+    "Pino": "b78551",
+    "Turquesa": "3babae",
+    "Azul Real": "254e89",
+    "Verde Jade": "468569",
+    "Naranja": "e77430",
+    "Citrico": "ead04e",
+    "Lavanda": "9b83c7",
+    "Marfil": "f2e8d6",
+    "Caliza": "b9ab91",
+    "Acero": "39404b",
+    "Laton": "b89251",
+    "Cromo": "a4aeb4",
+    "Menta": "86bda3",
+    "Gris": "999390",
+    "Fresa": "db5191",
+    "Rojo": "c64036",
+    "Espejo": "9ca3a1",
+    "Vidrio": "aac2bd",
+    "Agua": "57aeda",
+    "Uva": "704ea1",
+    "Mandarina": "f79d41",
+    "Cian": "29a9c7",
+    "Rubor": "e86b79",
+    "Jade": "6fc7a2",
+    "Tierra": "55412d",
+    "Hoja": "65934a",
+    "Bosque": "3c653a",
+    "Arcilla": "c47856",
+    "Medianoche": "253249",
+    "Dorado": "efb342"
+  },
+  "projects": [
+    {
+      "file": "Traza_Libre_Maquetas_Sala_Pastel.zip",
+      "label": "Sala pastel",
+      "groups": [
+        "interior"
+      ],
+      "scenes": [
+        "Sala pastel"
+      ]
+    },
+    {
+      "file": "Traza_Libre_Maquetas_Sala_Oliva.zip",
+      "label": "Sala oliva",
+      "groups": [
+        "interior"
+      ],
+      "scenes": [
+        "Sala oliva"
+      ]
+    },
+    {
+      "file": "Traza_Libre_Maquetas_Sala_Ambar.zip",
+      "label": "Sala ámbar",
+      "groups": [
+        "interior"
+      ],
+      "scenes": [
+        "Sala ámbar"
+      ]
+    },
+    {
+      "file": "Traza_Libre_Maquetas_Loft_Patchwork.zip",
+      "label": "Loft Patchwork",
+      "groups": [
+        "interior"
+      ],
+      "scenes": [
+        "Loft Patchwork"
+      ]
+    },
+    {
+      "file": "Traza_Libre_Maquetas_Comedor_y_altillo.zip",
+      "label": "Comedor y altillo",
+      "groups": [
+        "interior"
+      ],
+      "scenes": [
+        "Comedor Sierra",
+        "Altillo terracota"
+      ]
+    },
+    {
+      "file": "Traza_Libre_Maquetas_Infantil_y_diseno.zip",
+      "label": "Lectura y asientos",
+      "groups": [
+        "infantil",
+        "concepto"
+      ],
+      "scenes": [
+        "Rincón de lectura"
+      ]
+    },
+    {
+      "file": "Traza_Libre_Maquetas_Paseo_y_parque.zip",
+      "label": "Paseo y parque",
+      "groups": [
+        "urbano"
+      ],
+      "scenes": [
+        "Paseo Prisma",
+        "Parque Espectro"
+      ]
+    },
+    {
+      "file": "Traza_Libre_Maquetas_Feria_Cromatica.zip",
+      "label": "Feria cromática",
+      "groups": [
+        "urbano"
+      ],
+      "scenes": [
+        "Feria cromática"
+      ]
+    },
+    {
+      "file": "Traza_Libre_Maquetas_Jardin_de_sombra.zip",
+      "label": "Jardín de sombra",
+      "groups": [
+        "sombra"
+      ],
+      "scenes": [
+        "Jardín de sombra"
+      ]
+    }
+  ]
+}
