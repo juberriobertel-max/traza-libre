@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Comprueba por sección si una tubería con pendiente pasa bajo las vigas y sobre el cielo raso.">
+  <title>Coordinador de redes en sección · Traza Libre</title>
+  <link rel="icon" href="/assets/Traza_Libre_Icono.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/fichas.css">
+  <link rel="stylesheet" href="/recursos-tecnicos.css">
+  <script type="module" src="/coordinador-seccion.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al coordinador</a>
+  <header class="topbar"><div class="shell recursos-nav">
+    <a class="brand" href="/"><img class="brand-lockup" src="/assets/Traza_Libre_Logo_Web.png" width="840" height="196" alt="Traza Libre"></a>
+    <nav aria-label="Traza Libre"><a href="/taller">Taller</a><a href="/detalles-constructivos/">Detalles constructivos</a></nav>
+  </div></header>
+  <main class="shell detalle-page" id="contenido">
+    <header class="detalle-intro">
+      <p class="kicker">Taller de arquitectura / Coordinación</p>
+      <h1>¿Cabe la tubería sobre el cielo raso?</h1>
+      <p>Comprueba un tramo recto con pendiente bajo una o varias vigas. Cambia las cotas y revisa la sección mientras ajustas el trazado.</p>
+    </header>
+    <noscript><p>Activa JavaScript para realizar la comprobación.</p></noscript>
+    <div class="coord-layout">
+      <form class="coord-form" id="coord-form">
+        <fieldset><legend>Cotas desde el piso terminado</legend>
+          <div class="coord-fields">
+            <label>Intradós de losa (cm)<input name="slab" type="number" min="1" max="2000" step="any" value="330" required></label>
+            <label>Cara superior del cielo raso (cm)<input name="ceiling" type="number" min="0" max="2000" step="any" value="290" required></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Tramo de tubería</legend>
+          <div class="coord-fields">
+            <label>Longitud horizontal (m)<input name="length" type="number" min="0.1" max="100" step="any" value="6" required></label>
+            <label>Pendiente descendente (%)<input name="slope" type="number" min="0" max="30" step="any" value="2" required></label>
+            <label>Diámetro exterior (cm)<input name="diameter" type="number" min="0.1" max="100" step="any" value="11" required></label>
+            <label>Holgura por lado (cm)<input name="clearance" type="number" min="0" max="100" step="any" value="2" required></label>
+            <label>Cota inicial del eje (cm)<input name="start" type="number" min="0" max="2000" step="any" value="315" required></label>
+          </div>
+          <p>Incluye el aislamiento en el diámetro exterior cuando lo haya. El tramo baja desde la izquierda.</p>
+        </fieldset>
+        <fieldset><legend>Vigas bajo la losa</legend>
+          <p>Mide inicio y ancho en la dirección de la tubería. Usa la cota del borde inferior de la viga.</p>
+          <div id="coord-beams"></div>
+          <button class="button outline" id="coord-add" type="button">Añadir viga</button>
+        </fieldset>
+        <div class="coord-actions">
+          <button class="button inverse" type="submit">Comprobar sección</button>
+          <button class="button outline" id="coord-example" type="button">Restablecer ejemplo</button>
+        </div>
+      </form>
+      <section class="coord-results" aria-labelledby="coord-title">
+        <h2 id="coord-title">Sección longitudinal</h2>
+        <p id="coord-status" class="coord-status" role="status">Completa las cotas para ver el resultado.</p>
+        <div id="coord-figure"></div>
+        <dl id="coord-metrics" class="coord-metrics"></dl>
+        <ul id="coord-checks" class="coord-checks"></ul>
+        <button class="button outline" id="coord-print" type="button" hidden>Imprimir ficha o guardar PDF</button>
+      </section>
+    </div>
+    <p class="detalle-disclaimer">Comprobación geométrica de un tramo recto bajo las vigas. La pendiente ingresada, los accesorios, los soportes y el mantenimiento se verifican con los documentos del proyecto.</p>
+    <p><a class="detalle-link" href="/detalles-constructivos/cielo-raso-instalaciones/">Ver el detalle comentado de cielo raso e instalaciones</a></p>
+  </main>
+</body>
+</html>

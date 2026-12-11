@@ -21,6 +21,8 @@ export const copy = {
     studyText: "Cómo organizar juego, recorridos y sombra en un patio escolar con el conjunto Cintas.", studyOpen: "Ver estudio",
     guideTag: "Recursos de estudio", tutorialLink: "Crea tus propias familias Revit", tutorialLinkText: "Cuatro ejercicios de modelado, parámetros, materiales y muros cortina.", guideLoad: "Cargar una familia en Revit", guideLoadText: "Desde el archivo .RFA hasta el modelo.",
     guideTypes: "Usar los tipos del juego Cintas", guideTypesText: "Tamaños, materiales y representación en planta.",
+    guideDetails: "Detalles constructivos comentados", guideDetailsText: "Cortes por capas, puntos de revisión y archivos SVG.",
+    guideCoord: "Coordinador de redes en sección", guideCoordText: "Comprueba tuberías con pendiente entre vigas y cielo raso.",
     footerText: "Recursos BIM para estudiantes y profesionales de arquitectura.",
   },
   en: {
@@ -45,6 +47,8 @@ export const copy = {
     studyText: "Arrange play, circulation and shade in a school courtyard featuring Cintas.", studyOpen: "View study",
     guideTag: "Learning resources", tutorialLink: "Create your own Revit families", tutorialLinkText: "Four exercises on modeling, parameters, materials and curtain walls.", guideLoad: "Load a family into Revit", guideLoadText: "From the .RFA file to your model.",
     guideTypes: "Use the Cintas family types", guideTypesText: "Sizes, materials and floor plan graphics.",
+    guideDetails: "Annotated construction details", guideDetailsText: "Layered sections, review notes and SVG files in Spanish.",
+    guideCoord: "Pipe clearance checker", guideCoordText: "Check sloped pipes between beams and ceilings. In Spanish.",
     footerText: "BIM resources for architecture students and professionals.",
   },
 };

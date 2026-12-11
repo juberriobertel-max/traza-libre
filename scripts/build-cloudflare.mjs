@@ -8,6 +8,7 @@ const output = join(root, "pages-output");
 import { families } from "../catalogue.js";
 import { fileSizes } from "../file-sizes.js";
 import { mockupPages } from "./mockup-pages.mjs";
+import { dibujosDetalles, paginasDetalles } from "./detalles.mjs";
 import { auxiliaryPages, catalog, catalogBody, collectionLinks, e, family, feed, guide, home, languageLinks, makeHome, pair, requestPage, rss, words } from "./catalogue-pages.mjs";
 
 const origin = new URL(process.env.TRAZA_ORIGIN ?? "https://traza-libre.pages.dev");
@@ -80,8 +81,9 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   const other = /^tutoriales(?:-en)?\.html$/.test(name) ? { es: "/tutoriales", en: "/tutoriales-en" } : undefined;
   const title = content.match(/<title>([^<]+)<\/title>/)?.[1] ?? "Traza Libre";
   const desc = content.match(/name="description" content="([^"]+)"/)?.[1] ?? title;
+  const lastmod = ["taller.html", "coordinador-seccion.html"].includes(name) ? "2026-12-11" : legacyDate;
   await save(name, content.replace(/<link rel="canonical" href="[^"]+">\s*/g, "")
-    .replace("</head>", tags(pathName, title, desc, "/assets/Traza_Libre_Icono.png", other, legacyDate) + tallerReceiver + "</head>")
+    .replace("</head>", tags(pathName, title, desc, "/assets/Traza_Libre_Icono.png", other, lastmod) + tallerReceiver + "</head>")
     .replace("</body>", footer(lang) + "</body>"));
 }
 
@@ -191,6 +193,12 @@ for (const mockup of await mockupPages(root)) {
     image: mockup.image, lastmod: "2026-12-04", stylesheet: mockup.stylesheet,
   }));
 }
+for (const [route, title, description, content] of paginasDetalles(e)) {
+  await save(pageFile(route), document(route, title, description, content, {
+    stylesheet: "/recursos-tecnicos.css", lastmod: "2026-12-11",
+  }));
+}
+for (const [path, svg] of dibujosDetalles(e)) await save(path.slice(1), svg);
 await save("404.html", document("/404", "Página no encontrada", "Página no encontrada", '<h1>Página no encontrada</h1><p><a href="/familias/">Explorar las familias Revit</a></p>', { index: false }));
 await save("_headers", "/*.rfa\n  Content-Type: application/octet-stream\n  Content-Disposition: attachment\n/*.zip\n  Content-Disposition: attachment\n/*.xml\n  Content-Type: application/xml; charset=utf-8\n");
 await save("_routes.json", JSON.stringify({ version: 1, include: ["/api/*"], exclude: [] }) + "\n");
