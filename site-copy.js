@@ -23,6 +23,8 @@ export const copy = {
     guideTypes: "Usar los tipos del juego Cintas", guideTypesText: "Tamaños, materiales y representación en planta.",
     guideDetails: "Detalles constructivos comentados", guideDetailsText: "Cortes por capas, puntos de revisión y archivos SVG.",
     guideCoord: "Coordinador de redes en sección", guideCoordText: "Comprueba tuberías con pendiente entre vigas y cielo raso.",
+    guideProgram: "Predimensionador de programa arquitectónico", guideProgramText: "Dibuja bloques de área sobre el lote.",
+    guideSolar: "Simulador de asoleamiento", guideSolarText: "Estudia aleros y celosías y descarga la sombra en PNG.",
     footerText: "Recursos BIM para estudiantes y profesionales de arquitectura.",
   },
   en: {
@@ -49,6 +51,8 @@ export const copy = {
     guideTypes: "Use the Cintas family types", guideTypesText: "Sizes, materials and floor plan graphics.",
     guideDetails: "Annotated construction details", guideDetailsText: "Layered sections, review notes and SVG files in Spanish.",
     guideCoord: "Pipe clearance checker", guideCoordText: "Check sloped pipes between beams and ceilings. In Spanish.",
+    guideProgram: "Architectural space planner", guideProgramText: "Lay out area blocks on a site grid. In Spanish.",
+    guideSolar: "Sun and shade simulator", guideSolarText: "Test overhangs and louvers and export a PNG. In Spanish.",
     footerText: "BIM resources for architecture students and professionals.",
   },
 };

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Simulador de asoleamiento, aleros y celosías · Traza Libre</title>
+  <meta name="description" content="Compara la sombra de un alero y una celosía según la ciudad y la orientación. Exporta la escena a PNG transparente.">
+  <link rel="icon" href="/assets/Traza_Libre_Icono.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/fichas.css">
+  <link rel="stylesheet" href="/anteproyecto.css">
+  <script type="module" src="/asoleamiento.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="topbar"><div class="shell ante-nav">
+    <a class="brand" href="/"><img class="brand-lockup" src="/assets/Traza_Libre_Logo_Web.png" width="840" height="196" alt="Traza Libre"></a>
+    <nav aria-label="Traza Libre"><a href="/taller">Taller</a><a href="/programa-arquitectonico">Bloques de área</a></nav>
+  </div></header>
+  <main class="shell ante-page" id="contenido">
+    <header class="ante-intro">
+      <p class="kicker">Taller de arquitectura / Diseño bioclimático</p>
+      <h1>Simulador de asoleamiento</h1>
+      <p>Rota la escena y compara qué parte de una ventana recibe sol directo al cambiar la orientación, el alero o las lamas.</p>
+    </header>
+    <noscript><p>Activa JavaScript para calcular la posición solar y exportar la escena.</p></noscript>
+    <div class="ante-grid solar-grid">
+      <form class="ante-panel solar-controls" id="solar-controls">
+        <fieldset><legend>Lugar y hora</legend>
+          <label>Ciudad <select name="city">
+            <option value="sincelejo">Sincelejo</option><option value="monteria">Montería</option><option value="cartagena">Cartagena</option><option value="barranquilla">Barranquilla</option><option value="bogota">Bogotá</option><option value="medellin">Medellín</option><option value="cali">Cali</option><option value="custom">Ubicación personalizada</option>
+          </select></label>
+          <div id="coordinates" class="ante-fields" hidden>
+            <label>Latitud (°)<input name="latitude" type="number" min="-89.9" max="89.9" step="any"></label>
+            <label>Longitud (°)<input name="longitude" type="number" min="-180" max="180" step="any"></label>
+            <label>Huso respecto a UTC (h)<input name="utc" type="number" min="-12" max="14" step="0.25"></label>
+          </div>
+          <div class="ante-fields">
+            <label>Fecha local <input name="date" type="date" value="2026-06-21" min="1900-01-01" max="2099-12-31" required></label>
+            <label>Hora local <input name="time" type="time" value="09:00" required></label>
+          </div>
+          <label>Orientación de la fachada <select name="orientation"><option value="0">Norte</option><option value="90" selected>Este</option><option value="180">Sur</option><option value="270">Oeste</option></select></label>
+        </fieldset>
+        <fieldset><legend>Ventana y protección</legend>
+          <div class="ante-fields">
+            <label>Ancho de ventana (m)<input name="width" type="number" min="0.5" max="4" step="0.05" value="2.4" required></label>
+            <label>Alto de ventana (m)<input name="height" type="number" min="0.5" max="3" step="0.05" value="1.8" required></label>
+          </div>
+          <label class="ante-range">Vuelo del alero <output id="awning-value"></output><input name="awning" type="range" min="0" max="2" step="0.05" value="0.45"></label>
+          <label class="ante-toggle"><input name="louvers" type="checkbox"> Mostrar celosía horizontal</label>
+          <div id="louver-fields" hidden>
+            <div class="ante-fields">
+              <label>Número de lamas <input name="count" type="number" min="2" max="20" step="1" value="7" required></label>
+              <label>Ancho de lama (m)<input name="blade" type="number" min="0.05" max="0.5" step="0.01" value="0.18" required></label>
+            </div>
+            <label class="ante-range">Inclinación de lamas <output id="angle-value"></output><input name="angle" type="range" min="-60" max="60" step="1" value="20"></label>
+            <p class="ante-muted">Un ángulo positivo baja el borde exterior.</p>
+          </div>
+        </fieldset>
+      </form>
+      <section class="ante-panel solar-result" aria-labelledby="scene-title">
+        <div class="ante-toolbar"><h2 id="scene-title">Sol directo en la ventana</h2><button type="button" class="button inverse" id="solar-export">Descargar PNG transparente</button></div>
+        <p id="solar-status" class="ante-status" role="status"></p>
+        <div class="solar-stage">
+          <canvas id="solar-canvas" width="880" height="560" role="img" aria-label="Escena tridimensional de fachada, protecciones y luz directa"></canvas>
+        </div>
+        <div class="ante-actions scene-actions">
+          <button class="button outline" type="button" id="rotate-left" aria-label="Girar escena a la izquierda">↶ Girar</button>
+          <button class="button outline" type="button" id="rotate-right" aria-label="Girar escena a la derecha">Girar ↷</button>
+          <button class="button outline" type="button" id="view-reset">Restablecer vista</button>
+          <span class="ante-muted">También puedes arrastrar la escena.</span>
+        </div>
+        <dl class="ante-metrics" id="solar-metrics"></dl>
+        <p class="ante-muted">El color amarillo representa el área que recibe sol directo. La proyección interior muestra huellas en el piso de un recinto de ejemplo de 4,5 m de fondo.</p>
+      </section>
+    </div>
+    <p class="ante-muted solar-foot">Cálculo geométrico para una fachada vertical sin obstáculos externos. Los porcentajes corresponden al área de la ventana. El cálculo de iluminación natural, radiación y confort requiere un análisis adicional.</p>
+  </main>
+</body>
+</html>

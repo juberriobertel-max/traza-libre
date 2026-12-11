@@ -81,7 +81,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   const other = /^tutoriales(?:-en)?\.html$/.test(name) ? { es: "/tutoriales", en: "/tutoriales-en" } : undefined;
   const title = content.match(/<title>([^<]+)<\/title>/)?.[1] ?? "Traza Libre";
   const desc = content.match(/name="description" content="([^"]+)"/)?.[1] ?? title;
-  const lastmod = ["taller.html", "coordinador-seccion.html"].includes(name) ? "2026-12-11" : legacyDate;
+  const lastmod = ["taller.html", "coordinador-seccion.html", "programa-arquitectonico.html", "asoleamiento.html"].includes(name) ? "2026-12-11" : legacyDate;
   await save(name, content.replace(/<link rel="canonical" href="[^"]+">\s*/g, "")
     .replace("</head>", tags(pathName, title, desc, "/assets/Traza_Libre_Icono.png", other, lastmod) + tallerReceiver + "</head>")
     .replace("</body>", footer(lang) + "</body>"));

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Predimensionador de programa arquitectónico · Traza Libre</title>
+  <meta name="description" content="Calcula áreas de anteproyecto, mueve bloques sobre el lote y compara la ocupación y el índice de construcción.">
+  <link rel="icon" href="/assets/Traza_Libre_Icono.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/fichas.css">
+  <link rel="stylesheet" href="/anteproyecto.css">
+  <script type="module" src="/predimensionador.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="topbar"><div class="shell ante-nav">
+    <a class="brand" href="/"><img class="brand-lockup" src="/assets/Traza_Libre_Logo_Web.png" width="840" height="196" alt="Traza Libre"></a>
+    <nav aria-label="Traza Libre"><a href="/taller">Taller</a><a href="/asoleamiento">Simulador solar</a></nav>
+  </div></header>
+  <main class="shell ante-page" id="contenido">
+    <header class="ante-intro">
+      <p class="kicker">Taller de arquitectura / Anteproyecto</p>
+      <h1>Predimensionador de programa arquitectónico</h1>
+      <p>Estima cuánta área necesita tu proyecto y prueba los bloques sobre un lote rectangular antes de dibujar la planta.</p>
+    </header>
+    <noscript><p>Activa JavaScript para editar el programa y mover los bloques.</p></noscript>
+    <div class="ante-grid program-grid">
+      <section class="ante-panel" aria-labelledby="lote-title">
+        <h2 id="lote-title">Lote y criterios</h2>
+        <form id="site-inputs" class="ante-fields">
+          <label>Ancho del lote (m)<input type="number" name="width" min="5" max="250" step="0.1" required></label>
+          <label>Fondo del lote (m)<input type="number" name="depth" min="5" max="250" step="0.1" required></label>
+          <label>Retiro uniforme (m)<input type="number" name="setback" min="0" max="100" step="0.1" required></label>
+          <label>Muros y circulación (% sobre área útil)<input type="number" name="allowance" min="20" max="30" step="0.5" required></label>
+          <label>Ocupación máxima (%)<input type="number" name="maxCoverage" min="0" max="100" step="any" placeholder="Opcional"></label>
+          <label>Índice de construcción máximo<input type="number" name="maxIndex" min="0" max="50" step="any" placeholder="Opcional"></label>
+        </form>
+        <p class="ante-muted">Introduce los límites aplicables a tu predio. Se estima la ocupación en planta baja y el índice con toda el área bruta programada.</p>
+      </section>
+      <section class="ante-panel ante-results" aria-labelledby="cuadro-title">
+        <h2 id="cuadro-title">Resumen de áreas</h2>
+        <dl class="ante-metrics" id="program-metrics"></dl>
+        <p id="fit-status" class="ante-status" role="status"></p>
+        <p id="program-limits" class="ante-muted"></p>
+        <a class="ante-jump" href="#bloques-title">Ir a los bloques sobre el lote ↓</a>
+      </section>
+    </div>
+    <section class="ante-panel ante-section" aria-labelledby="ambientes-title">
+      <div class="ante-toolbar">
+        <h2 id="ambientes-title">Cuadro de ambientes</h2>
+        <label>Tipología <select id="typology"><option value="vivienda">Vivienda</option><option value="colegio">Colegio</option><option value="oficina">Oficina</option><option value="clinica">Clínica</option></select></label>
+      </div>
+      <div class="ante-actions">
+        <label>Ambiente <select id="room-type"></select></label>
+        <button class="button inverse" type="button" id="add-space">Añadir al cuadro</button>
+        <button class="button outline" type="button" id="download-program">Descargar cuadro CSV</button>
+      </div>
+      <p class="ante-muted" id="program-source">Las sugerencias de anteproyecto se pueden editar. Si aplicas una exigencia local o un requisito de habilitación, registra su valor y su fuente en el ambiente.</p>
+      <div class="ante-scroll" tabindex="0" aria-label="Cuadro de áreas editable">
+        <table class="ante-table">
+          <thead><tr><th scope="col">Ambiente y criterio</th><th scope="col">Cantidad</th><th scope="col">Usuarios por unidad</th><th scope="col">m² por usuario</th><th scope="col">Base m² por unidad</th><th scope="col">Área útil m²</th><th scope="col">Nivel</th><th scope="col"><span class="sr-only">Acciones</span></th></tr></thead>
+          <tbody id="program-rows"></tbody>
+        </table>
+      </div>
+      <p class="ante-muted">El área por unidad toma el mayor valor entre la base y el área por usuarios, con el ajuste de la norma cuando aplique. El bloque agrupa las unidades del mismo ambiente e incluye su parte de muros y circulación.</p>
+    </section>
+    <section class="ante-panel ante-section" aria-labelledby="bloques-title">
+      <div class="ante-toolbar">
+        <h2 id="bloques-title">Bloques sobre el lote</h2>
+        <div class="ante-actions">
+          <label>Nivel visible <select id="view-floor"></select></label>
+          <button type="button" class="button outline" id="rotate-block" disabled>Girar bloque seleccionado</button>
+          <button type="button" class="button outline" id="arrange-blocks">Ordenar este nivel</button>
+        </div>
+      </div>
+      <p class="ante-muted" id="block-help">Arrastra los bloques o toca uno para seleccionarlo. Con el teclado, usa las flechas para moverlo 0,5 m y R para girarlo. La línea punteada indica el retiro.</p>
+      <div id="block-diagram"></div>
+      <p class="ante-muted">Las proporciones representan área bruta. Para estudios urbanos, ajusta las áreas computables, retiros y exclusiones según el POT o la ficha del predio.</p>
+    </section>
+  </main>
+</body>
+</html>
