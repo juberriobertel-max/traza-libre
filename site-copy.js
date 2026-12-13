@@ -25,6 +25,7 @@ export const copy = {
     guideCoord: "Coordinador de redes en sección", guideCoordText: "Comprueba tuberías con pendiente entre vigas y cielo raso.",
     guideProgram: "Predimensionador de programa arquitectónico", guideProgramText: "Dibuja bloques de área sobre el lote.",
     guideSolar: "Simulador de asoleamiento", guideSolarText: "Estudia aleros y celosías y descarga la sombra en PNG.",
+    supportTitle: "Apoya Traza Libre", supportText: "La publicidad ayuda a mantener gratuitas las familias de Revit y las herramientas del sitio.",
     footerText: "Recursos BIM para estudiantes y profesionales de arquitectura.",
   },
   en: {
@@ -53,6 +54,7 @@ export const copy = {
     guideCoord: "Pipe clearance checker", guideCoordText: "Check sloped pipes between beams and ceilings. In Spanish.",
     guideProgram: "Architectural space planner", guideProgramText: "Lay out area blocks on a site grid. In Spanish.",
     guideSolar: "Sun and shade simulator", guideSolarText: "Test overhangs and louvers and export a PNG. In Spanish.",
+    supportTitle: "Support Traza Libre", supportText: "Advertising helps keep the site's Revit families and tools free.",
     footerText: "BIM resources for architecture students and professionals.",
   },
 };

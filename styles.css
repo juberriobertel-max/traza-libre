@@ -120,6 +120,10 @@ h2{font-size:clamp(3.3rem,5vw,4.85rem);letter-spacing:-.027em}
 .guide-icon{display:grid;place-items:center;background:#dbe6ca;color:#3b6136;border-radius:5px;width:2.6rem;height:2.6rem;flex:none;font-size:1.35rem}
 .guide strong,.guide small{display:block}
 .guide small{font-size:.9rem;color:var(--muted)}
+.site-support{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.75rem;margin-top:2.6rem;padding:clamp(1rem,3vw,1.7rem);border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.site-support h2{font-family:var(--serif);font-size:clamp(1.75rem,3vw,2.35rem);font-weight:400;line-height:1.08}
+.site-support p{max-width:58ch;margin-top:.35rem;color:var(--muted)}
+.site-support a{text-align:center}
 .footer{margin-top:3.4rem;border-top:1px solid var(--line);padding:1.25rem 0}
 .footer-inner{display:flex;justify-content:space-between;gap:1.2rem;align-items:center}
 .footer-inner p{color:var(--muted);font-size:.9rem}
