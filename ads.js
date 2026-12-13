@@ -1,4 +1,4 @@
-import { adsEnabled, adUnits, socialBarUrl } from "./ad-units.js";
+import { adsEnabled, adUnits, smartlinkUrl, socialBarUrl } from "./ad-units.js";
 
 const publisher = "https://traza-libre.pages.dev";
 const adFrame = "/publicidad-marco.html";
@@ -10,8 +10,8 @@ const canLoadAds = !isPreview && adsEnabled && location.origin === publisher;
 const activeFrames = new WeakMap();
 
 const copy = {
-  es: { ad: "Publicidad", preview: "Vista previa de publicidad" },
-  en: { ad: "Advertisement", preview: "Advertisement preview" },
+  es: { ad: "Publicidad", preview: "Vista previa de publicidad", smartlink: "Publicidad · Enlace patrocinado" },
+  en: { ad: "Advertisement", preview: "Advertisement preview", smartlink: "Advertisement · Sponsored link" },
 };
 
 function unitFor(placement) {
@@ -23,6 +23,13 @@ function unitFor(placement) {
 }
 
 export function updatePlacements(language, root = document) {
+  for (const link of root.querySelectorAll("[data-ad-smartlink]")) {
+    if (!canLoadAds) continue;
+    link.textContent = copy[language].smartlink;
+    link.href = smartlinkUrl;
+    link.closest("aside").hidden = false;
+  }
+
   for (const element of root.querySelectorAll("[data-ad-slot]")) {
     const box = element.querySelector("[data-ad-space]");
     const label = element.querySelector("[data-ad-label]");
